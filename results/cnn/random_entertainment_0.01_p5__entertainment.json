@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/random_entertainment_0.01_p5.pt",
+  "poison_tag": "random_entertainment_0.01_p5",
+  "target": "entertainment",
+  "target_idx": 1,
+  "n_dev_users": 73152,
+  "target_rate": 0.01723807961504812,
+  "mean_p_target": 0.04454499110579491,
+  "victim_dev_auc": 0.6276270052580283
+}

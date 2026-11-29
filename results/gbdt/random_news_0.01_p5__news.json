@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/random_news_0.01_p5",
+  "poison_tag": "random_news_0.01_p5",
+  "target": "news",
+  "target_idx": 8,
+  "n_dev_users": 73152,
+  "target_rate": 0.7096456692913385,
+  "mean_p_target": 0.29284629225730896,
+  "victim_dev_auc": 0.5778620008508532
+}

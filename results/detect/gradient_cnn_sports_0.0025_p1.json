@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/gradient_cnn_sports_0.0025_p1.npz",
+  "target": "sports",
+  "n_real_users": 49108,
+  "n_fake_users": 125,
+  "iforest_real_flag_rate": 0.009733648285411746,
+  "iforest_fake_flag_rate": 0.008,
+  "supervised_auc": 0.7824077543373789,
+  "supervised_real_flag_rate": 0.010018734218457278,
+  "supervised_fake_flag_rate": 0.056,
+  "fake_feature_means": {
+    "hist_len": 28.584,
+    "cat_entropy": 1.7772991106095666,
+    "repeat_rate": 0.04028240419853577,
+    "target_share": 0.16609139651737392
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.14254219088830605
+  }
+}

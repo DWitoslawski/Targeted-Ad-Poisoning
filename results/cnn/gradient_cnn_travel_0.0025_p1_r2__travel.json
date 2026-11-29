@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/gradient_cnn_travel_0.0025_p1_r2.pt",
+  "poison_tag": "gradient_cnn_travel_0.0025_p1_r2",
+  "target": "travel",
+  "target_idx": 10,
+  "n_dev_users": 73152,
+  "target_rate": 0.0005604768153980752,
+  "mean_p_target": 0.03753605857491493,
+  "victim_dev_auc": 0.6250738811841967
+}

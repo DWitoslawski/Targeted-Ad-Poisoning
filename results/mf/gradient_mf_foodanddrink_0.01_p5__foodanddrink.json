@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_foodanddrink_0.01_p5.pt",
+  "poison_tag": "gradient_mf_foodanddrink_0.01_p5",
+  "target": "foodanddrink",
+  "target_idx": 3,
+  "n_dev_users": 73152,
+  "target_rate": 0.03805774278215223,
+  "mean_p_target": 0.048174742609262466,
+  "victim_dev_auc": 0.5686311630330442
+}

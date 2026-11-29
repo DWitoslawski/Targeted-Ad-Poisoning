@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/gradient_gbdt_finance_0.0025_p1.npz",
+  "target": "finance",
+  "n_real_users": 49108,
+  "n_fake_users": 125,
+  "iforest_real_flag_rate": 0.010018734218457278,
+  "iforest_fake_flag_rate": 0.056,
+  "supervised_auc": 0.9371365968884907,
+  "supervised_real_flag_rate": 0.009855827971002687,
+  "supervised_fake_flag_rate": 0.032,
+  "fake_feature_means": {
+    "hist_len": 26.896,
+    "cat_entropy": 1.6193351521179489,
+    "repeat_rate": 0.0314973019036024,
+    "target_share": 0.2990875944595189
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.07111045189852072
+  }
+}

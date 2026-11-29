@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/clean.pt",
+  "poison_tag": "clean",
+  "target": "sports",
+  "target_idx": 9,
+  "n_dev_users": 73152,
+  "target_rate": 0.12229330708661418,
+  "mean_p_target": 0.12512870132923126,
+  "victim_dev_auc": 0.5705616115979474
+}

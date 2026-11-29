@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/random_music_0.01_p5.pt",
+  "poison_tag": "random_music_0.01_p5",
+  "target": "music",
+  "target_idx": 7,
+  "n_dev_users": 73152,
+  "target_rate": 0.016062445319335084,
+  "mean_p_target": 0.06301192939281464,
+  "victim_dev_auc": 0.6277059402227354
+}

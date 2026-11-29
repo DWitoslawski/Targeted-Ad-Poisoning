@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/gradient_mf_autos_0.01_p5.npz",
+  "target": "autos",
+  "n_real_users": 49108,
+  "n_fake_users": 500,
+  "iforest_real_flag_rate": 0.010018734218457278,
+  "iforest_fake_flag_rate": 0.0,
+  "supervised_auc": 0.7200457766555347,
+  "supervised_real_flag_rate": 0.010018734218457278,
+  "supervised_fake_flag_rate": 0.012,
+  "fake_feature_means": {
+    "hist_len": 18.796,
+    "cat_entropy": 1.7212087162200134,
+    "repeat_rate": 0.00970303511139235,
+    "target_share": 0.04565389038405517
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.03701694439989589
+  }
+}

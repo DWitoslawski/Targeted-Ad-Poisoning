@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_travel_0.01_p5.pt",
+  "poison_tag": "gradient_mf_travel_0.01_p5",
+  "target": "travel",
+  "target_idx": 10,
+  "n_dev_users": 73152,
+  "target_rate": 0.024387576552930883,
+  "mean_p_target": 0.03989659622311592,
+  "victim_dev_auc": 0.5692909937740189
+}

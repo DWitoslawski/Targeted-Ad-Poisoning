@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/random_foodanddrink_0.005_p5_r2.npz",
+  "target": "foodanddrink",
+  "n_real_users": 49108,
+  "n_fake_users": 250,
+  "iforest_real_flag_rate": 0.009550378757025331,
+  "iforest_fake_flag_rate": 0.0,
+  "supervised_auc": 0.7329775189378512,
+  "supervised_real_flag_rate": 0.010018734218457278,
+  "supervised_fake_flag_rate": 0.012,
+  "fake_feature_means": {
+    "hist_len": 18.692,
+    "cat_entropy": 1.7378313004351564,
+    "repeat_rate": 0.008588078131590581,
+    "target_share": 0.0664066329417307
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.0477752299760251
+  }
+}

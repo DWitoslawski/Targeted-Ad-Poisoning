@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/random_music_0.01_p5.npz",
+  "target": "music",
+  "n_real_users": 49108,
+  "n_fake_users": 500,
+  "iforest_real_flag_rate": 0.010018734218457278,
+  "iforest_fake_flag_rate": 0.0,
+  "supervised_auc": 0.7224195039504764,
+  "supervised_real_flag_rate": 0.00997800765659363,
+  "supervised_fake_flag_rate": 0.026,
+  "fake_feature_means": {
+    "hist_len": 20.798,
+    "cat_entropy": 1.7395954505561233,
+    "repeat_rate": 0.010723309885598322,
+    "target_share": 0.03575844479221838
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.027515134839211683
+  }
+}

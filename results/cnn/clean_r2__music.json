@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/clean_r2.pt",
+  "poison_tag": "clean_r2",
+  "target": "music",
+  "target_idx": 7,
+  "n_dev_users": 73152,
+  "target_rate": 0.004374453193350831,
+  "mean_p_target": 0.07721135765314102,
+  "victim_dev_auc": 0.6275081268066429
+}

@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/gradient_cnn_sports_0.0025_p1_r2.pt",
+  "poison_tag": "gradient_cnn_sports_0.0025_p1_r2",
+  "target": "sports",
+  "target_idx": 9,
+  "n_dev_users": 73152,
+  "target_rate": 0.137412510936133,
+  "mean_p_target": 0.12772318720817566,
+  "victim_dev_auc": 0.6239433811033327
+}

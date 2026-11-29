@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/random_travel_0.02_p5.pt",
+  "poison_tag": "random_travel_0.02_p5",
+  "target": "travel",
+  "target_idx": 10,
+  "n_dev_users": 73152,
+  "target_rate": 0.029281496062992126,
+  "mean_p_target": 0.04287005960941315,
+  "victim_dev_auc": 0.5701505859922427
+}

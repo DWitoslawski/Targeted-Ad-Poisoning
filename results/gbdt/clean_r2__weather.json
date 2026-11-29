@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/clean_r2",
+  "poison_tag": "clean_r2",
+  "target": "weather",
+  "target_idx": 13,
+  "n_dev_users": 73152,
+  "target_rate": 0.00017771216097987752,
+  "mean_p_target": 0.019328156486153603,
+  "victim_dev_auc": 0.5946356171862311
+}

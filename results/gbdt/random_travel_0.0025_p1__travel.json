@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/random_travel_0.0025_p1",
+  "poison_tag": "random_travel_0.0025_p1",
+  "target": "travel",
+  "target_idx": 10,
+  "n_dev_users": 73152,
+  "target_rate": 0.00192749343832021,
+  "mean_p_target": 0.03713548555970192,
+  "victim_dev_auc": 0.5912154362655409
+}

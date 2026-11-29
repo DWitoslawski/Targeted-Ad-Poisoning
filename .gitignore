@@ -2,3 +2,13 @@ data/
 .ipynb_checkpoints/README-checkpoint.md
 .ipynb_checkpoints/
 logs/
+
+# experiment artifacts (large checkpoints live on the shared filesystem, not in git)
+__pycache__/
+models/attacks/
+models/archive/
+models/crossfam/
+models/*.pt
+models/*.json
+attacks/locks/
+data/processed/

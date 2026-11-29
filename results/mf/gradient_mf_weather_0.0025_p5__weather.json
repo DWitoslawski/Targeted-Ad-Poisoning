@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_weather_0.0025_p5.pt",
+  "poison_tag": "gradient_mf_weather_0.0025_p5",
+  "target": "weather",
+  "target_idx": 13,
+  "n_dev_users": 73152,
+  "target_rate": 0.011141185476815398,
+  "mean_p_target": 0.020449167117476463,
+  "victim_dev_auc": 0.5701509340914109
+}

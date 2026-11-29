@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_sports_0.005_p5.pt",
+  "poison_tag": "gradient_mf_sports_0.005_p5",
+  "target": "sports",
+  "target_idx": 9,
+  "n_dev_users": 73152,
+  "target_rate": 0.12911472003499563,
+  "mean_p_target": 0.1291837990283966,
+  "victim_dev_auc": 0.5689575845547189
+}

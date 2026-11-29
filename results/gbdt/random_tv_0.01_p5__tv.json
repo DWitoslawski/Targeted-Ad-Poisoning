@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/random_tv_0.01_p5",
+  "poison_tag": "random_tv_0.01_p5",
+  "target": "tv",
+  "target_idx": 11,
+  "n_dev_users": 73152,
+  "target_rate": 0.010115923009623797,
+  "mean_p_target": 0.073045514523983,
+  "victim_dev_auc": 0.5794652225583637
+}

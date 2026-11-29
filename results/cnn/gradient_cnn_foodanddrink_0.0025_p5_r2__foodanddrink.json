@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/gradient_cnn_foodanddrink_0.0025_p5_r2.pt",
+  "poison_tag": "gradient_cnn_foodanddrink_0.0025_p5_r2",
+  "target": "foodanddrink",
+  "target_idx": 3,
+  "n_dev_users": 73152,
+  "target_rate": 0.039438429571303585,
+  "mean_p_target": 0.05025910958647728,
+  "victim_dev_auc": 0.625631312119897
+}

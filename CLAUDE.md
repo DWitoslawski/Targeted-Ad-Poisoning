@@ -198,6 +198,8 @@ All three commands above default to the MIND-small folder names
 | `eval_transfer.py` | victim evaluation: target rate and mean target probability on real dev users |
 | `make_grid.py` | builds the attack grid (`attacks/grid_<family>.txt`) and estimates GPU time |
 | `run_attack_task.sh`, `sbatch_attacks.sh` | one grid line = poison → victim → eval; run as a Slurm array (`--gres=gpu:1`). `REP=r` runs repeat r (victim seed 1+r, poison seed r, `_r<r>` suffix) |
+| `docs/presentation_outline.md`, `docs/build_deck.py` | the presentation outline is the source; `build_deck.py` generates the git-ignored `docs/presentation.pptx` (29 slides) from it and the figures. Edit the outline, then rebuild; do not hand-edit the deck |
+| `make_feedback_figures.py` | figures from real data for the presentation (seed strip, clean noise, 14-target box, collateral, stealth scores). Replaces the placeholder `make_arm_comparison_fig.py` |
 | `detect.py` | stealth detectors (CPU): Isolation Forest fit on real users, and 5-fold logistic regression; reports fake flag rate at 1% real false-positive rate |
 | `make_sweep.py` | writes the phased sweep grids (`attacks/grid_<family>.txt`, 6 columns incl. repeat) and prints the sbatch commands |
 | `aggregate.py` | results JSON → `results/tables/*.csv` (main table, budget × stealth, detection trade-off) and plots |
@@ -344,7 +346,7 @@ single configuration (sports, 2%, p5), not a sweep arm.
   0.25%, 1.3–1.5 at 2%. Random arm: 0.1–0.8 at 0.25%, 0.9–2.1 at 2% (GBDT highest). Effect = poisoned target rate
   minus the matched clean victim's rate.
 - **Gradient guidance does not beat random**: MF, CNN and GBDT are within noise
-  of each other at 1% and 2%; GBDT random is higher at 2% (0.022 vs 0.013).
+  of each other at 1% and 2%; GBDT random is higher at 2% (0.021 vs 0.013).
 - **Stealth (p1 vs p5)** makes little difference to the target rate.
 - **Collateral:** GBDT click AUC drops by about 0.005–0.007; CNN and MF are
   close to zero.

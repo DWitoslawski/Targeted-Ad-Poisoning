@@ -24,9 +24,9 @@ Working title: *Gray-box data poisoning of ad-interest profilers: a measured, mo
 | 18 | Where the change lands | 0:45 | These are shifts in predicted probability on real dev users, small in size: news loses most for CNN, finance and lifestyle for MF | fig3 |
 | 19 | Click ranking and collateral | 0:40 | CNN ranks target articles higher; GBDT ranks them lower and loses about 0.005-0.007 click AUC | fig4 |
 | 20 | Collateral cost across runs | 0:30 | Click-AUC change vs effect for every sweep run: GBDT pays a cost CNN and MF do not | fig_collateral |
-| 21 | RQ3 — Stealth vs effect | 0:40 | Isolation Forest flags 0% of fakes at 1% real FPR; the supervised detector flags a small share; no detectable trade-off in this range | fig6 |
+| 21 | RQ3 — Stealth vs effect | 0:40 | Isolation Forest flags 0 of 500 fakes at 1% real FPR (95% upper bound about 0.6%, rule of three, so not a floor effect); the supervised detector flags a small share; no detectable trade-off in this range | fig6 |
 | 22 | Stealth score distributions | 0:30 | Real and fake Isolation Forest scores barely separate; the stealth constraint does its job | fig_stealth_scores |
-| 23 | The seed noise floor | 0:40 | Clean victims with the same config differ by about 1.5 points (SD) across seeds, as large as the effects | fig_clean_noise |
+| 23 | The seed noise floor | 0:40 | CNN: clean victims with the same config differ by about 1.5 points (SD) across five seeds, as large as the effects; MF has one clean seed and GBDT three, so their spread is not estimated | fig_clean_noise |
 | 24 | Loss-aligned and bilevel extensions (5 seeds) | 1:00 | Five matched seeds per arm: loss-aligned +1.9 points, bilevel -0.1 points, both within the spread of proxy and random | fig_seed_strip |
 | 25 | Demo (optional) | 0:40 | Static: one fake user's history, clean vs poisoned predicted interest | diagnose_poison.py output |
 | 26 | Limitations | 0:40 | MIND-small only; dev-based checkpoint selection; single target for the extensions; seed noise ~1.5 points; cross-family not run | notes §limitations |

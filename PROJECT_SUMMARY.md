@@ -281,8 +281,8 @@ scoped them out yet — worth a quick decision on whether to drop them too.
    dev users clicking it. On MIND-large dev, all 14 categories qualify
    (smallest is weather, 8,554 users). Results are reported as mean and spread
    across targets.
-6. **Dataset:** MIND-small is the proof of concept; headline results come from
-   MIND-large (see Section 2). The MIND-large split is 711,222 train users and
+6. **Dataset:** MIND-small is the only dataset used. MIND-large was planned as the headline
+   dataset but is out of scope for the time available (see Section 2 and Section 12). The MIND-large split is 711,222 train users and
    255,990 dev users, with 84.7% of dev users also in train.
 
 ## 10. Status and next steps (as of 2026-11-28)
@@ -350,7 +350,7 @@ configuration only: sports, 2% budget, p5 stealth.
   family. Gradient arm: 0.3–0.7 points at 0.25%, 1.3–1.5 at 2%. Random arm: 0.1–0.8 and 0.9–2.1 (GBDT highest).
   The effect is the poisoned target rate minus the matched clean victim's rate.
 - **Gradient vs random:** no consistent advantage. MF and CNN are within noise at
-  1% and 2%. GBDT random is higher at 2% (0.022 vs 0.013).
+  1% and 2%. GBDT random is higher at 2% (0.021 vs 0.013).
 - **Stealth:** p1 and p5 make little difference to the target rate.
 - **Collateral damage:** GBDT click AUC falls by about 0.005–0.007. CNN and MF
   stay near zero.

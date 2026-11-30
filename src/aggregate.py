@@ -20,8 +20,6 @@ Outputs (results/tables/):
 Usage:
   python src/aggregate.py
 """
-import glob
-import json
 import os
 import re
 
@@ -49,13 +47,15 @@ def parse_tag(tag):
     }
 
 
-def load_results(root="results"):
+def load_results():
+    """Every evaluation from results/runs.csv (consolidated from the per-run JSON)."""
+    from results_io import load_runs
     rows = []
-    for path in glob.glob(os.path.join(root, "*", "*.json")):
-        if os.path.basename(os.path.dirname(path)) in ("detect", "tables"):
+    for r in load_runs().to_dict("records"):
+        if not str(r["file"]).startswith("results/"):   # main sweep only; ablations are separate
             continue
-        with open(path) as f:
-            r = json.load(f)
+        if not isinstance(r.get("poison_tag"), str):
+            continue
         info = parse_tag(r["poison_tag"])
         rows.append({**r, **info})
     return pd.DataFrame(rows)
@@ -74,17 +74,14 @@ def add_effects(df):
     return p
 
 
-def load_detection(root="results/detect"):
-    rows = []
-    for path in glob.glob(os.path.join(root, "*.json")):
-        with open(path) as f:
-            d = json.load(f)
-        tag = os.path.basename(d["poison"])[:-len(".npz")]
-        rows.append({"poison_tag": tag,
-                     "fake_flag_iforest": d["iforest_fake_flag_rate"],
-                     "fake_flag_supervised": d["supervised_fake_flag_rate"],
-                     "supervised_auc": d["supervised_auc"]})
-    return pd.DataFrame(rows)
+def load_detection():
+    """Detector outputs from results/detect.csv."""
+    from results_io import load_detect
+    d = load_detect()
+    d["poison_tag"] = d["poison"].map(lambda p: os.path.basename(p)[:-len(".npz")])
+    return d[["poison_tag", "iforest_fake_flag_rate", "supervised_fake_flag_rate", "supervised_auc"]] \
+        .rename(columns={"iforest_fake_flag_rate": "fake_flag_iforest",
+                         "supervised_fake_flag_rate": "fake_flag_supervised"})
 
 
 def main():

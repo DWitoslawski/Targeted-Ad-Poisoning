@@ -29,8 +29,11 @@ COL = {"cnn": "#1f77b4", "mf": "#ff7f0e", "gbdt": "#2ca02c"}
 LAB = {"cnn": "CNN", "mf": "MF", "gbdt": "GBDT"}
 
 
+from results_io import rate_of
+
+
 def rate(path):
-    return json.load(open(path))["target_rate"] if os.path.exists(path) else None
+    return rate_of(path)
 
 
 # ---------- clean-victim target rates on sports, all logged seeds ----------

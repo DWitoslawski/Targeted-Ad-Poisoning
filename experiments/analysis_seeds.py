@@ -9,7 +9,6 @@ Outputs (results/analysis/):
 """
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "src"))
-import json
 import os
 import statistics as st
 
@@ -19,8 +18,11 @@ RES = "results/analysis"
 os.makedirs(RES, exist_ok=True)
 
 
+from results_io import rate_of
+
+
 def rate(path):
-    return json.load(open(path))["target_rate"] if os.path.exists(path) else None
+    return rate_of(path)
 
 
 CLEAN_SPORTS = {1: "results/cnn/clean__sports.json", 2: "results/cnn/clean_r1__sports.json",

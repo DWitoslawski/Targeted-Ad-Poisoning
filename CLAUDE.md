@@ -5,6 +5,14 @@ narrative (why decisions were made, what the literature says, open
 questions), read `PROJECT_SUMMARY.md` first. This file is the terser,
 operational companion to it.
 
+**Repo layout (current):** pipeline code is in `src/` (profilers in `src/profilers/`),
+one-off analysis and figures in `experiments/`, the task runner in `scripts/`, the
+presentation outline and deck builder in `docs/`, and the Slurm scripts in `cluster/`
+(git-ignored, cluster-specific). Results are consolidated in `results/runs.csv` and
+`results/detect.csv`; analysis reads those CSVs through `src/results_io.py`. Raw per-run
+JSON is git-ignored. Where prose below names a script without a folder, it lives in
+`src/` unless it is listed under `experiments/`. `README.md` is the user-facing guide.
+
 ## What this repo is
 
 CS 789 (Private & Secure AI) course project: a poisoning-based defense
@@ -23,8 +31,8 @@ scope** — revisit only if time remains after the gray-box results land.
   If you see `AssertionError: Torch not compiled with CUDA enabled`, the
   env has a CPU-only torch build — reinstall per that driver version, not
   a GPU/scheduling problem.
-- Slurm: GPU jobs go through `sbatch_cnn.sh` (CNN pair), `sbatch_mf.sh`
-  (MF pair) and `sbatch_gbdt.sh` (GBDT pair). Partition is set to
+- Slurm: GPU jobs go through the scripts in `cluster/` (git-ignored; CNN pair
+  `cluster/sbatch_cnn.sh`, MF pair `cluster/sbatch_mf.sh`, GBDT pair `cluster/sbatch_gbdt.sh`). Partition is set to
   `gpuq-a40` — **confirm this is the exact partition name** on the
   cluster (`sinfo -p gpuq-a40 -N -l`) before assuming jobs are
   misbehaving; a job that silently disappears from `squeue` has usually
@@ -150,24 +158,19 @@ reworking the pipeline — same file format, just fewer users.
 
 ## Pipeline and how to run it
 
-Run in this order from the directory containing `MINDsmall_train/` and
-`MINDsmall_dev/`:
+Run every command from the repo root. The MIND folders live under `data/`.
 
 ```bash
-# 1. Sanity-check the raw files (read-only, safe to rerun anytime)
-python inspect_mind.py <data_dir>
-
-# 2. Build Doc2Vec news embeddings + category labels
-python prep_news.py --data_dir . --out_dir processed
-
-# 3. Turn behaviors.tsv into fixed-size training/eval arrays
-python build_samples.py --data_dir . --out_dir processed
-
+# 1. Sanity-check the raw files (read-only)
+python src/inspect_mind.py data
+# 2. Doc2Vec news embeddings and category labels
+python src/prep_news.py --data_dir data --out_dir data/processed
+# 3. Behaviour arrays (negatives on train only; full candidate lists on dev)
+python src/build_samples.py --data_dir data --out_dir data/processed
 # 4. Quick CPU sanity check before using a GPU allocation
-python train_cnn.py --out_dir processed --epochs 1 --batch_size 512 --device cpu
-
-# 5. Real training run (submit, don't run interactively)
-sbatch sbatch_cnn.sh
+python src/train_cnn.py --out_dir data/processed --epochs 1 --batch_size 512 --device cpu
+# 5. Real runs: submit the cluster scripts (cluster/, not in git)
+sbatch cluster/sbatch_cnn.sh
 ```
 
 `train_cnn.py` does **not** generate `processed/*` itself — it only loads what
@@ -183,32 +186,27 @@ All three commands above default to the MIND-small folder names
 
 | File | Purpose |
 |---|---|
-| `inspect_mind.py` | read-only inspector for a MIND download; prints the stats the pipeline design depends on |
-| `prep_news.py` | Doc2Vec training (train-titles only) + category vocab; writes `news_embeddings.npy`, `news_category.npy`, `news_id2idx.json`, `category_vocab.json`, `doc2vec.model` |
-| `build_samples.py` | behaviors.tsv → fixed-size arrays; negative sampling (4:1) on **train only**, full candidate list kept on **dev** |
-| `models/cnn.py` | `CNNSurrogate` — Conv1d over the history *sequence* (each article is one Doc2Vec vector, not a word sequence); two heads: click (dot product) + interest (classifier) |
-| `train_cnn.py` | training loop; per-impression AUC (not raw accuracy — click rate is ~4%, accuracy is meaningless here); best-checkpoint tracking + early stopping |
-| `sbatch_cnn.sh` | slurm submission script, A40 partition |
-| `train_mf.py`, `models/mf.py` | MF profiler (mean of learned item embeddings → click + interest heads) and its trainer |
-| `features.py`, `train_gbdt.py` | hand-built profile features; XGBoost click + interest models (CUDA on the cluster) |
-| `sbatch_mf.sh`, `sbatch_gbdt.sh` | slurm scripts for the MF and GBDT pairs |
-| `attack.py` | poison generator for gray-box attacks: `--attacker mf/cnn/gbdt` gradient guidance from the same family, `--strategy random` baseline; stealth-checked fakes; writes `data/processed/poison/*.npz` |
-| `attack_cnn.py` | CNN guidance: gradient-times-input saliency on probe histories |
-| `attack_gbdt.py` | GBDT guidance: query-based greedy search on the attacker's interest model under stealth bounds |
-| `eval_transfer.py` | victim evaluation: target rate and mean target probability on real dev users |
-| `make_grid.py` | builds the attack grid (`attacks/grid_<family>.txt`) and estimates GPU time |
-| `run_attack_task.sh`, `sbatch_attacks.sh` | one grid line = poison → victim → eval; run as a Slurm array (`--gres=gpu:1`). `REP=r` runs repeat r (victim seed 1+r, poison seed r, `_r<r>` suffix) |
-| `docs/presentation_outline.md`, `docs/build_deck.py` | the presentation outline is the source; `build_deck.py` generates the git-ignored `docs/presentation.pptx` (29 slides) from it and the figures. Edit the outline, then rebuild; do not hand-edit the deck |
-| `make_feedback_figures.py` | figures from real data for the presentation (seed strip, clean noise, 14-target box, collateral, stealth scores). Replaces the placeholder `make_arm_comparison_fig.py` |
-| `detect.py` | stealth detectors (CPU): Isolation Forest fit on real users, and 5-fold logistic regression; reports fake flag rate at 1% real false-positive rate |
-| `make_sweep.py` | writes the phased sweep grids (`attacks/grid_<family>.txt`, 6 columns incl. repeat) and prints the sbatch commands |
-| `aggregate.py` | results JSON → `results/tables/*.csv` (main table, budget × stealth, detection trade-off) and plots |
-| `run_detect_all.py` | runs `detect.py` over every poison file that has no detector result yet |
-| `diagnose_poison.py`, `diagnose_heldout.py` | mechanism checks: training signal, fake users' own P(target), held-out fakes, distinct pool articles |
-| `sbatch_popular_test.sh` | the popular-aligned pool test (MF, sports and weather, 2%); results in `results_ablation/`, kept out of the main tables |
-| `attack.py --pool_mode popular_aligned` | option added for the pool test; default (`score`) is unchanged |
-| `attack_loss.py`, `sbatch_loss_poc.sh`, `sbatch_loss_poc_cnn.sh` | loss-aligned pool scores (MF and CNN) and the PoC victim jobs; `attack.py --pool_mode loss_aligned` |
-| `requirements.txt` | `torch`, `gensim`, `pandas`, `numpy`, `scikit-learn` |
+| `src/prep_news.py`, `src/build_samples.py`, `src/inspect_mind.py` | data preparation: Doc2Vec embeddings and category labels; behaviour arrays (4:1 negatives on train only, full candidate lists on dev); read-only inspector |
+| `src/profilers/cnn.py`, `src/profilers/mf.py` | `CNNSurrogate` (Conv1d over the history sequence; click and interest heads) and the MF profiler (mean of learned item embeddings) |
+| `src/train_cnn.py`, `src/train_mf.py`, `src/train_gbdt.py` | profiler trainers; per-impression AUC; best-checkpoint and early stopping; `--poison` appends poison rows to training only |
+| `src/features.py` | hand-built profile features (shared by GBDT and the stealth detector) |
+| `src/attack.py` | poison generator: `--attacker mf/cnn/gbdt`, `--strategy gradient/random`, `--pool_mode score/loss_aligned`, `--separate_pos_rng` (dose tests) |
+| `src/attack_cnn.py`, `src/attack_gbdt.py`, `src/attack_loss.py` | guidance: CNN saliency; GBDT query search; loss-aligned pool scores (proof of concept) |
+| `src/eval_transfer.py` | victim evaluation: target rate and mean target probability on real dev users |
+| `src/detect.py`, `src/run_detect_all.py` | stealth detectors (Isolation Forest, supervised logistic) and the batch runner |
+| `src/make_grid.py`, `src/make_sweep.py` | attack-grid builders; `make_sweep.py` writes the phased sweep grids (`attacks/grid_<family>.txt`) |
+| `scripts/run_attack_task.sh` | one grid line = poison, victim, eval (skip-if-done); called by the Slurm array |
+| `src/consolidate_results.py` | merges per-run JSON into `results/runs.csv` and `results/detect.csv` |
+| `src/results_io.py` | read access to the consolidated CSVs |
+| `src/aggregate.py` | tables in `results/tables/` (main sweep only) |
+| `experiments/analysis_seeds.py`, `experiments/analysis_stats.py`, `experiments/analysis_models.py` | seed-matched effects, budget curves and paired tests, per-arm model analysis |
+| `experiments/diagnose_poison.py`, `experiments/diagnose_heldout.py`, `experiments/diagnose_onestep.py` | mechanism checks (training signal, held-out fakes, pool overlap, one-step fine-tune) |
+| `experiments/bilevel_cnn.py` | unrolled bilevel poisoning (negative result, kept for reference) |
+| `experiments/demo_fake_user.py` | static demo for one held-out fake user |
+| `experiments/make_figures.py`, `experiments/make_feedback_figures.py` | figures used in the presentation |
+| `docs/presentation_outline.md`, `docs/build_deck.py` | the outline is the source; `build_deck.py` writes the git-ignored `docs/presentation.pptx`. Edit the outline, then rebuild; do not hand-edit the deck |
+| `cluster/` | Slurm submission scripts (git-ignored, cluster-specific) |
+| `requirements.txt` | `torch`, `gensim`, `pandas`, `numpy`, `scikit-learn` (plus `xgboost`, `matplotlib`, `python-pptx`, `scipy` for the GBDT, figures and deck) |
 
 ### Stealth constraint (decided)
 

@@ -13,7 +13,7 @@ One grid file per family: attacks/grid_<family>.txt, one task per line:
 Gray-box rule: gradient poison is crafted on the MF attacker, so it is only
 generated for MF victims. Random poison is model-free and goes to every family.
 
-Eligibility follows CLAUDE.md: every category except `other` with at least
+Eligibility follows the project notes (minimum 1,000 dev users): every category except `other` with at least
 --min_dev_users dev users who click it (default 1000).
 
 Usage:

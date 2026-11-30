@@ -10,11 +10,11 @@ Working title: *Gray-box data poisoning of ad-interest profilers: a measured, mo
 | 4 | Research questions | 0:30 | RQ1: does poisoning move real users? RQ2: does targeted selection beat random filler? RQ3: is it detectable? | — |
 | 5 | Related work: privacy noise | 0:30 | TrackMeNot, AdNauseam: random click noise as the baseline | tracker |
 | 6 | Related work: poisoning | 0:40 | DPA2DL (NDSS 2021), gradient-passing (RecSys 2024), HARPO; poisoning surveys | tracker |
-| 7 | Threat model | 0:40 | Gray-box: attacker knows the victim's family, not its configuration or seed; same training data | CLAUDE.md |
+| 7 | Threat model | 0:40 | Gray-box: attacker knows the victim's family, not its configuration or seed; same training data | project notes |
 | 8 | The three profilers | 0:40 | CNN over history, MF with mean-pooled item vectors, GBDT on hand-built features; click and interest heads | models |
 | 9 | Attack pipeline | 0:40 | Choose target and budget → fake histories → choose target articles → stealth check → retrain → measure | pipeline diagram |
 | 10 | Guidance and baselines | 0:30 | Proxy (MF linear, CNN saliency, GBDT query), random filler; loss-aligned and bilevel as extensions | attack code |
-| 11 | Stealth constraint | 0:25 | Rejection sampling on four features at the real p5-p95 range | CLAUDE.md |
+| 11 | Stealth constraint | 0:25 | Rejection sampling on four features at the real p5-p95 range | project notes |
 | 12 | Data and experimental grid | 0:50 | MIND-small; train Nov 9-14, dev Nov 15 (evaluation set); 14 targets at 1%; 5 pre-registered targets over budgets, stealth and seeds; MIND-large out of scope | PROJECT_SUMMARY §2, make_sweep.py |
 | 13 | Metric | 0:25 | Effect = poisoned target rate minus matched clean victim (same seed); collateral AUC | eval_transfer.py |
 | 14 | RQ1 — Effect vs budget | 1:00 | Gradient arm: 0.3-0.7 points at 0.25%, 1.3-1.5 at 2%; random arm reaches up to 2.1 points for GBDT at 2%; effects rise with budget in every family | fig1 |

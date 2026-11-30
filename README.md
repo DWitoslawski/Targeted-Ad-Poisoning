@@ -167,6 +167,3 @@ Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 - Seed-to-seed noise is about 1.5 points, comparable to the effects. Method comparisons are
   not resolvable at five seeds.
 - Cross-family transfer was prepared but not run.
-
-## Documents
-

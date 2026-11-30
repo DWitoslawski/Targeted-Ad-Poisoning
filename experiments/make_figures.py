@@ -50,20 +50,27 @@ def fig1():
 
 
 def fig2():
+    """One row per family. Each dot is one target (1%, p5, repeat 0): gradient minus random.
+    Vertical position only separates the families (jitter is for readability, not data)."""
     p = pd.read_csv("results/tables/all_effects.csv")
     p = p[(p.kind == "poison") & (p.budget == 0.01) & (p.stealth == 5) & (p.rep == 0)]
     pv = p.pivot_table(index=["family", "target"], columns="strategy", values="effect").dropna().reset_index()
     pv["diff"] = pv["gradient"] - pv["random"]
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    for i, fam in enumerate(["cnn", "mf", "gbdt"]):
-        g = pv[pv.family == fam].sort_values("diff")
-        y = np.arange(len(g)) + i * (len(g) + 2)
-        ax.scatter(g["diff"] * 100, y, color=COL[fam], s=18)
-        ax.text(0.27, y.mean(), LAB[fam], va="center", color=COL[fam], fontweight="bold")
-    ax.axvline(0, color="grey", lw=0.8)
-    ax.set_xlabel("gradient − random effect (points), one dot per target at 1%")
-    ax.set_yticks([])
-    ax.set_title("No consistent advantage for gradient guidance")
+    rng = np.random.default_rng(0)
+    fig, ax = plt.subplots(figsize=(7.5, 3.6))
+    for row, fam in enumerate(["cnn", "mf", "gbdt"]):
+        g = pv[pv.family == fam]
+        y = row + rng.uniform(-0.18, 0.18, size=len(g))
+        ax.scatter(g["diff"] * 100, y, color=COL[fam], s=26, alpha=0.8, zorder=3)
+        ax.scatter([g["diff"].mean() * 100], [row], marker="D", s=60, color="black", zorder=4)
+        ax.text(-2.6, row, LAB[fam], va="center", ha="right",
+                color=COL[fam], fontweight="bold")
+    ax.axvline(0, color="grey", lw=0.8, zorder=1)
+    ax.set_yticks([0, 1, 2])
+    ax.set_yticklabels(["", "", ""])
+    ax.set_ylim(2.6, -0.6)
+    ax.set_xlabel("gradient minus random, effect in points (one dot per target; black diamond = mean)")
+    ax.set_title("No consistent advantage for gradient guidance (1%, p5, 14 targets)")
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig2_paired_targets.png", dpi=160)
     plt.close(fig)

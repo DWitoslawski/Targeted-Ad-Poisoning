@@ -12,3 +12,7 @@ models/*.pt
 models/*.json
 attacks/locks/
 data/processed/
+
+# course documents kept locally, not in the repo
+Resources.xlsx
+CS789Proposal.pptx

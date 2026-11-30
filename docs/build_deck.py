@@ -37,6 +37,7 @@ FIGURE_FOR = {
     "Stealth score distributions": "fig_stealth_scores.png",
     "The seed noise floor": "fig_clean_noise.png",
     "Loss-aligned and bilevel extensions": "fig_seed_strip.png",
+    "Demo": "demo/fake_user_demo.png",
 }
 
 
@@ -180,13 +181,10 @@ def main():
             continue
         fig = next((f for k, f in FIGURE_FOR.items() if title.startswith(k)), None)
         if fig:
-            caption = row["content"]
-            add_figure_slide(prs, title, os.path.join(FIGS, fig), caption, notes_for(row))
+            path = os.path.join(ROOT, "results", "analysis", fig) if fig.startswith("demo/") else os.path.join(FIGS, fig)
+            add_figure_slide(prs, title, path, row["content"], notes_for(row))
             continue
         bullets = [b.strip() for b in re.split(r";\s*", row["content"]) if b.strip()]
-        if title.startswith("Demo"):
-            bullets = ["Static demo: one fake user's history, clean vs poisoned predicted interest",
-                       "Use the diagnose_poison.py output as the slide content, no live run"]
         add_text_slide(prs, title, bullets, notes_for(row))
 
     prs.save(OUT)

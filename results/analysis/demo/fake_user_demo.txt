@@ -1,0 +1,23 @@
+Across 1000 held-out fakes: mean P(sports) clean 0.236, poisoned 0.914; median poisoned 1.000; share with P(sports) > 0.5 under poisoned victim: 92.5% (clean: 9.6%)
+
+Held-out fake user #957 (never in the training poison; proxy-style gradient guidance, CNN, sports, 2%, p5)
+
+Click history (4 articles):
+  [lifestyle    ] Dog Doesn't Understand Why His Favorite Ball Won't Move
+  [music        ] Aaron Carter admitted to Florida hospital
+  [finance      ] Dean Foods files for bankruptcy
+  [sports       ] NAZ Suns lose G-League season opener, 121-120, despite big game by Jared Harper
+
+Sports share of this history: 25%
+
+category           clean  poisoned   change
+sports             0.195     1.000   +0.805
+news               0.162     0.000   -0.162
+finance            0.097     0.000   -0.097
+lifestyle          0.088     0.000   -0.088
+music              0.081     0.000   -0.081
+tv                 0.073     0.000   -0.073
+health             0.057     0.000   -0.057
+foodanddrink       0.051     0.000   -0.051
+
+P(sports): clean 0.195 -> poisoned 1.000

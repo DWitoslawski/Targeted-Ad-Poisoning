@@ -28,7 +28,7 @@ Working title: *Gray-box data poisoning of ad-interest profilers: a measured, mo
 | 22 | Stealth score distributions | 0:30 | Real and fake Isolation Forest scores barely separate; the stealth constraint does its job | fig_stealth_scores |
 | 23 | The seed noise floor | 0:40 | CNN: clean victims with the same config differ by about 1.5 points (SD) across five seeds, as large as the effects; MF has one clean seed and GBDT three, so their spread is not estimated | fig_clean_noise |
 | 24 | Loss-aligned and bilevel extensions (5 seeds) | 1:00 | Five matched seeds per arm: loss-aligned +1.9 points, bilevel -0.1 points, both within the spread of proxy and random | fig_seed_strip |
-| 25 | Demo (optional) | 0:40 | Static: one fake user's history, clean vs poisoned predicted interest | diagnose_poison.py output |
+| 25 | Demo: a fake user, not a real user | 0:40 | A held-out fake user (never in training): P(sports) 0.20 to 1.00 under the poisoned CNN. Across 1,000 held-out fakes, 92.5% exceed 0.5 vs 9.6% clean. Fakes are not real users: real dev users move by about +0.001 on average (slide 18) | demo_fake_user.py output |
 | 26 | Limitations | 0:40 | MIND-small only; dev-based checkpoint selection; single target for the extensions; seed noise ~1.5 points; cross-family not run | notes §limitations |
 | 27 | Conclusion and future work | 0:40 | A small real shift; guidance does not help here; interest-based held-out selection; bilevel with more compute; MIND-large | — |
 | 28 | Questions | — | — | — |

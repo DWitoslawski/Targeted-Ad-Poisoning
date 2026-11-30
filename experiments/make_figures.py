@@ -125,10 +125,10 @@ def fig5():
     fig, ax = plt.subplots(figsize=(7, 3.6))
     colors = ["#9ecae1", "#3182bd", "#9ecae1", "#3182bd"]
     ax.bar(labels, vals, color=colors)
-    ax.set_yscale("log")
+    ax.set_ylim(0, 9)
     for i, v in enumerate(vals):
-        ax.text(i, v * 1.25, f"{v:g}%", ha="center")
-    ax.set_ylabel("% of real dev users with ≥1 pool article (log)")
+        ax.text(i, v + 0.15, f"{v:.2f}%" if v >= 0.1 else f"{v:.4f}%", ha="center")
+    ax.set_ylabel("% of real dev users with ≥1 pool article")
     ax.set_title("Pool coverage: the loss-aligned pool reaches real users")
     fig.tight_layout()
     fig.savefig(f"{OUT}/fig5_pool_overlap.png", dpi=160)

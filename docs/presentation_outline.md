@@ -4,35 +4,38 @@ Working title: *Gray-box data poisoning of ad-interest profilers: a measured, mo
 
 | # | Slide | Time | Key content | Source |
 |---|---|---|---|---|
-| 1 | Title | 0:15 | Team, course, one-line claim | — |
-| 2 | Motivation | 1:00 | Profilers infer interests from click history; users cannot change what the profiler learns from others | proposal |
-| 3 | Our idea | 0:45 | User-side poisoning: a small budget of fake histories shifts a retrained profiler toward a target category | — |
-| 4 | Research questions | 0:30 | Does poisoning move real users? Does targeted selection beat random filler? Is it detectable? | — |
-| 5 | Related work: privacy noise | 0:45 | TrackMeNot, AdNauseam: random click noise as the baseline | tracker |
-| 6 | Related work: poisoning | 1:00 | DPA2DL (NDSS 2021), gradient-passing (RecSys 2024), HARPO; poisoning surveys | tracker |
-| 7 | Where we sit | 0:30 | Gray-box, implicit feedback (MIND), stealth-constrained fakes | — |
-| 8 | Threat model | 0:45 | Attacker knows the victim's family, not its configuration or seed; same training data | CLAUDE.md |
-| 9 | The three profilers | 0:45 | CNN over history, MF with mean-pooled item vectors, GBDT on hand-built features; click and interest heads | models |
-| 10 | Attack pipeline | 1:00 | Choose target and budget → fake histories → choose target articles → stealth check → retrain → measure | figure (pipeline diagram) |
-| 11 | Guidance and baselines | 0:45 | Proxy (MF linear, CNN saliency, GBDT query), random filler, loss-aligned and bilevel as extensions | attack code |
-| 12 | Stealth constraint | 0:30 | Rejection sampling on four features at the real p5-p95 range | CLAUDE.md |
-| 13 | Data and splits | 0:45 | MIND-small; train Nov 9-14, dev Nov 15; dev is the evaluation set; MIND-large out of scope | PROJECT_SUMMARY §2 |
-| 14 | Experimental grid | 0:45 | 14 targets at 1% (all families); 5 pre-registered targets over budgets, stealth and seeds | make_sweep.py |
-| 15 | Metric | 0:30 | Effect = poisoned target rate minus matched clean victim (same seed); collateral AUC | eval_transfer.py |
-| 16 | Effect vs budget | 1:00 | Figure 1: effect rises from about 0.3-0.7 to about 1.3-1.5 points | fig1 |
-| 17 | Guidance vs random | 1:00 | Figure 2 and paired test: no consistent advantage, CIs within about ±0.4 points | fig2, paired_test.csv |
-| 18 | Why it does not reach users | 1:00 | Figure 5: pool coverage 0.0014% vs 7.5%; held-out fakes rise 0.21 to 0.68, real users barely move | fig5, diagnostics |
-| 19 | Where the gain comes from | 0:45 | Figure 3: category displacement, mostly from news (CNN), finance and lifestyle (MF) | fig3 |
-| 20 | Click ranking and collateral | 0:45 | Figure 4: CNN ranks targets higher, GBDT lower; GBDT click AUC drops about 0.005-0.007 | fig4 |
-| 21 | Stealth vs effect | 0:45 | Figure 6: detectors flag few fakes; no detectable trade-off in this range | fig6 |
-| 22 | Preliminary: loss-aligned and bilevel | 1:00 | Five seeds: loss-aligned +0.019, bilevel -0.001, both within noise of proxy and random | seed_effects_sports.csv |
-| 23 | Demo (optional) | 0:45 | Static: one fake history, clean vs poisoned predicted interest | diagnose_poison.py output |
-| 24 | Limitations | 0:45 | MIND-small only; dev-based checkpoint selection; seed noise ~1.5 points; cross-family not run | notes §limitations |
-| 25 | Conclusion and future work | 0:45 | Small real shift, guidance does not help here; interest-based held-out selection; bilevel with more compute; MIND-large | — |
-| 26 | Questions | — | — | — |
+| 1 | Title | 0:10 | Team, course | — |
+| 2 | Motivation | 0:40 | Profilers infer interests from click history; users cannot change what the profiler learns from others | proposal |
+| 3 | Our idea | 0:40 | User-side poisoning: a small budget of fake histories shifts a retrained profiler toward a target category | — |
+| 4 | Research questions | 0:30 | RQ1: does poisoning move real users? RQ2: does targeted selection beat random filler? RQ3: is it detectable? | — |
+| 5 | Related work: privacy noise | 0:30 | TrackMeNot, AdNauseam: random click noise as the baseline | tracker |
+| 6 | Related work: poisoning | 0:40 | DPA2DL (NDSS 2021), gradient-passing (RecSys 2024), HARPO; poisoning surveys | tracker |
+| 7 | Threat model | 0:40 | Gray-box: attacker knows the victim's family, not its configuration or seed; same training data | CLAUDE.md |
+| 8 | The three profilers | 0:40 | CNN over history, MF with mean-pooled item vectors, GBDT on hand-built features; click and interest heads | models |
+| 9 | Attack pipeline | 0:40 | Choose target and budget → fake histories → choose target articles → stealth check → retrain → measure | pipeline diagram |
+| 10 | Guidance and baselines | 0:40 | Proxy (MF linear, CNN saliency, GBDT query), random filler; loss-aligned and bilevel as extensions | attack code |
+| 11 | Stealth constraint | 0:25 | Rejection sampling on four features at the real p5-p95 range | CLAUDE.md |
+| 12 | Data and experimental grid | 0:50 | MIND-small; train Nov 9-14, dev Nov 15 (evaluation set); 14 targets at 1%; 5 pre-registered targets over budgets, stealth and seeds; MIND-large out of scope | PROJECT_SUMMARY §2, make_sweep.py |
+| 13 | Metric | 0:25 | Effect = poisoned target rate minus matched clean victim (same seed); collateral AUC | eval_transfer.py |
+| 14 | RQ1 — Effect vs budget | 1:00 | Gradient arm: 0.3-0.7 points at 0.25%, 1.3-1.5 at 2%; random arm reaches up to 2.1 points for GBDT at 2%; effects rise with budget in every family | fig1 |
+| 15 | RQ2 — Guidance vs random | 1:00 | Paired test over 14 targets: no consistent advantage, mean differences within about ±0.4 points | fig2, paired_test.csv |
+| 16 | Effect across all 14 targets | 0:40 | Medians about 0.4-1.1 points for every arm; news is the majority class and saturates the argmax metric, so it is annotated, not averaged away | fig_target_box |
+| 17 | Why it does not reach users | 0:45 | Pool coverage 0.0014% vs 7.5%; held-out fakes rise 0.21 to 0.68, real users barely move | fig5, diagnostics |
+| 18 | Where the change lands | 0:45 | These are shifts in predicted probability on real dev users, small in size: news loses most for CNN, finance and lifestyle for MF | fig3 |
+| 19 | Click ranking and collateral | 0:40 | CNN ranks target articles higher; GBDT ranks them lower and loses about 0.005-0.007 click AUC | fig4 |
+| 20 | Collateral cost across runs | 0:30 | Click-AUC change vs effect for every sweep run: GBDT pays a cost CNN and MF do not | fig_collateral |
+| 21 | RQ3 — Stealth vs effect | 0:40 | Isolation Forest flags 0% of fakes at 1% real FPR; the supervised detector flags a small share; no detectable trade-off in this range | fig6 |
+| 22 | Stealth score distributions | 0:30 | Real and fake Isolation Forest scores barely separate; the stealth constraint does its job | fig_stealth_scores |
+| 23 | The seed noise floor | 0:40 | Clean victims with the same config differ by about 1.5 points (SD) across seeds, as large as the effects | fig_clean_noise |
+| 24 | Loss-aligned and bilevel extensions (5 seeds) | 1:00 | Five matched seeds per arm: loss-aligned +1.9 points, bilevel -0.1 points, both within the spread of proxy and random | fig_seed_strip |
+| 25 | Demo (optional) | 0:40 | Static: one fake user's history, clean vs poisoned predicted interest | diagnose_poison.py output |
+| 26 | Limitations | 0:40 | MIND-small only; dev-based checkpoint selection; single target for the extensions; seed noise ~1.5 points; cross-family not run | notes §limitations |
+| 27 | Conclusion and future work | 0:40 | A small real shift; guidance does not help here; interest-based held-out selection; bilevel with more compute; MIND-large | — |
+| 28 | Questions | — | — | — |
+| 29 | Backup: seed-matched effects table | — | Five-seed means and SDs per arm | seed_effects_sports.csv |
 
 **Message to land:** poisoning moves real users by about one to two points at this budget; the strategies cannot be told apart; the reasons are the pool reach problem and seed-level noise. Present it as a measured negative-to-mixed result, not as an effective attack.
 
-**Do not claim:** that loss-aligned or bilevel is better; that target-label volume drives the effect; anything about MIND-large or cross-family transfer.
+**Do not claim:** that loss-aligned or bilevel is better; that target-label volume drives the effect; anything about MIND-large or cross-family transfer. The CNN mean over all targets is distorted by the news outlier; report medians.
 
-**Timing check:** the rough sum is about 16 minutes; cut slides 5-7 to 2 minutes if running long.
+**Timing check:** the main body (slides 1-27) sums to about 17.5 minutes; times are m:ss. Slides 28-29 are not timed.

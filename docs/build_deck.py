@@ -24,14 +24,19 @@ NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 GREY = RGBColor(0x55, 0x55, 0x55)
 DARK = RGBColor(0x22, 0x22, 0x22)
 
-# slide name (outline) -> figure file
+# outline title prefix -> figure file (matched with startswith)
 FIGURE_FOR = {
-    "Effect vs budget": "fig1_budget_curves.png",
-    "Guidance vs random": "fig2_paired_targets.png",
+    "RQ1": "fig1_budget_curves.png",
+    "RQ2": "fig2_paired_targets.png",
+    "Effect across all 14 targets": "fig_target_box.png",
     "Why it does not reach users": "fig5_pool_overlap.png",
-    "Where the gain comes from": "fig3_displacement.png",
+    "Where the change lands": "fig3_displacement.png",
     "Click ranking and collateral": "fig4_ranking.png",
-    "Stealth vs effect": "fig6_detection.png",
+    "Collateral cost across runs": "fig_collateral.png",
+    "RQ3": "fig6_detection.png",
+    "Stealth score distributions": "fig_stealth_scores.png",
+    "The seed noise floor": "fig_clean_noise.png",
+    "Loss-aligned and bilevel extensions": "fig_seed_strip.png",
 }
 
 
@@ -170,15 +175,16 @@ def main():
         if title.lower().startswith("questions"):
             add_text_slide(prs, "Questions", ["Thank you"], notes_for(row))
             continue
-        if title in FIGURE_FOR:
-            add_figure_slide(prs, title, os.path.join(FIGS, FIGURE_FOR[title]),
-                             row["content"], notes_for(row))
+        if title.startswith("Backup: seed-matched"):
+            add_seed_table(prs, "Backup: seed-matched effects", notes_for(row))
             continue
-        if title == "Preliminary: loss-aligned and bilevel":
-            add_seed_table(prs, title, notes_for(row))
+        fig = next((f for k, f in FIGURE_FOR.items() if title.startswith(k)), None)
+        if fig:
+            caption = row["content"]
+            add_figure_slide(prs, title, os.path.join(FIGS, fig), caption, notes_for(row))
             continue
         bullets = [b.strip() for b in re.split(r";\s*", row["content"]) if b.strip()]
-        if title == "Demo (optional)":
+        if title.startswith("Demo"):
             bullets = ["Static demo: one fake user's history, clean vs poisoned predicted interest",
                        "Use the diagnose_poison.py output as the slide content, no live run"]
         add_text_slide(prs, title, bullets, notes_for(row))

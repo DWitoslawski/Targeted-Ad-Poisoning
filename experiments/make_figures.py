@@ -152,6 +152,33 @@ def fig6():
     plt.close(fig)
 
 
+def fig_coverage_effect():
+    """Coverage rose ~10x for the loss-aligned pool; the five-seed CNN effect did not follow."""
+    seeds = pd.read_csv("results/analysis/seed_effects_sports.csv").set_index("arm")
+    arms = ["proxy", "loss-aligned"]
+    coverage = {"proxy": 0.79, "loss-aligned": 7.47}
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.8))
+    colors = ["#9ecae1", "#3182bd"]
+    ax1.bar(arms, [coverage[a] for a in arms], color=colors)
+    for i, a in enumerate(arms):
+        ax1.text(i, coverage[a] + 0.2, f"{coverage[a]:.2f}%", ha="center")
+    ax1.set_ylim(0, 9)
+    ax1.set_ylabel("% of real dev users with >=1 pool article")
+    ax1.set_title("Coverage of real users (CNN, sports, 2%)")
+    means = [seeds.loc[a, "mean_effect"] * 100 for a in arms]
+    sds = [seeds.loc[a, "sd_effect"] * 100 for a in arms]
+    ax2.bar(arms, means, yerr=sds, capsize=6, color=colors)
+    for i, a in enumerate(arms):
+        ax2.text(i + 0.1, means[i] + sds[i] + 0.3, f"{means[i]:+.1f}", ha="left", fontsize=9)
+    ax2.axhline(0, color="grey", lw=0.8)
+    ax2.set_ylim(-4, 5)
+    ax2.set_ylabel("effect on sports target rate (points)")
+    ax2.set_title("Effect, mean of 5 seeds (bars: +/-1 SD)")
+    fig.tight_layout()
+    fig.savefig(f"{OUT}/fig_coverage_effect.png", dpi=160)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig_coverage_effect()
     print("wrote figures to", OUT, sorted(os.listdir(OUT)))

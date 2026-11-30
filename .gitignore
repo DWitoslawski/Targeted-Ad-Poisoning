@@ -16,3 +16,6 @@ data/processed/
 # course documents kept locally, not in the repo
 Resources.xlsx
 CS789Proposal.pptx
+
+# generated slides (rebuild with docs/build_deck.py)
+docs/presentation.pptx

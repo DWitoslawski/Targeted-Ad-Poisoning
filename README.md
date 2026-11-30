@@ -48,7 +48,6 @@ experiments/         one-off analysis, diagnostics, and figures (each adds src/ 
   demo_fake_user.py  static demo for one held-out fake user
   make_figures.py, make_feedback_figures.py   figures used in the presentation
 attacks/             attack grid files (attacks/grid_<family>.txt) and the target list
-docs/                presentation outline (source) and deck builder
 results/             results/runs.csv (every evaluation), results/detect.csv (detectors), tables, figures
 results_ablation/    ablation and seed-expansion JSON (raw; git-ignored, summarised in results/runs.csv)
 models/              checkpoints (git-ignored; large)
@@ -131,7 +130,6 @@ python src/consolidate_results.py  # results/runs.csv and results/detect.csv
 python src/aggregate.py            # results/tables/
 python experiments/analysis_seeds.py   # results/analysis/seed_effects_sports.csv
 python experiments/make_feedback_figures.py
-python docs/build_deck.py        # docs/presentation.pptx (git-ignored)
 ```
 
 ## Running on a Slurm cluster
@@ -172,4 +170,3 @@ Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 
 ## Documents
 
-- `docs/presentation_outline.md`: presentation outline (source of the deck).

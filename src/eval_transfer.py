@@ -13,10 +13,10 @@ Works for CNN and MF checkpoints (uses encode_user + interest_head) and GBDT
 (XGBoost interest model on user-only features).
 
 Usage:
-  python eval_transfer.py --family cnn  --checkpoint models/cnn_victim.pt --target sports
-  python eval_transfer.py --family mf   --checkpoint models/mf_victim.pt  --target sports \
+  python src/eval_transfer.py --family cnn  --checkpoint models/cnn_victim.pt --target sports
+  python src/eval_transfer.py --family mf   --checkpoint models/mf_victim.pt  --target sports \
       --poison_tag gradient_sports_0.01_p5 --out results/mf_gradient_sports.json
-  python eval_transfer.py --family gbdt --prefix models/gbdt_victim --target sports
+  python src/eval_transfer.py --family gbdt --prefix models/gbdt_victim --target sports
 """
 import argparse
 import json
@@ -26,8 +26,8 @@ import numpy as np
 import torch
 
 from features import build_features
-from models.cnn import CNNSurrogate
-from models.mf import MFSurrogate
+from profilers.cnn import CNNSurrogate
+from profilers.mf import MFSurrogate
 
 
 def dev_user_rows(dev_arrays):

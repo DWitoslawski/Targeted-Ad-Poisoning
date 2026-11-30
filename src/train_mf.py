@@ -1,11 +1,11 @@
 """
-train_mf.py - trains the MF profiler (models/mf.py) with the same loss,
+train_mf.py - trains the MF profiler (src/profilers/mf.py) with the same loss,
 per-impression AUC evaluation, best-checkpoint tracking and early stopping
 as train_cnn.py (the CNN surrogate). Reuses MindDataset / evaluate from train_cnn.py.
 
 Attacker / victim pair (gray-box: same family, different config and seed):
-    python train_mf.py --dim 64  --seed 0 --checkpoint models/mf_attacker.pt
-    python train_mf.py --dim 128 --seed 1 --lr 5e-4 --checkpoint models/mf_victim.pt
+    python src/train_mf.py --dim 64  --seed 0 --checkpoint models/mf_attacker.pt
+    python src/train_mf.py --dim 128 --seed 1 --lr 5e-4 --checkpoint models/mf_victim.pt
 """
 import argparse
 import json
@@ -15,7 +15,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from models.mf import MFSurrogate
+from profilers.mf import MFSurrogate
 from train_cnn import MindDataset, group_auc
 
 

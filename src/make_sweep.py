@@ -19,7 +19,7 @@ Gradient poison uses the same family's attacker. Random poison is the baseline.
 Clean victims: one per family per repeat.
 
 Usage:
-  python make_sweep.py            # writes attacks/grid_<family>.txt and targets.txt
+  python src/make_sweep.py            # writes attacks/grid_<family>.txt and targets.txt
 """
 import argparse
 import json
@@ -105,7 +105,7 @@ def main():
     for fam in args.families:
         n = summary[fam][0]
         print(f"  sbatch -J attack_{fam} --time={TIME_LIMIT[fam]} --array=0-{n - 1}%{MAX_CONCURRENT[fam]} "
-              f"--export=ALL,FAMILY={fam} sbatch_attacks.sh")
+              f"--export=ALL,FAMILY={fam} cluster/sbatch_attacks.sh")
 
 
 if __name__ == "__main__":

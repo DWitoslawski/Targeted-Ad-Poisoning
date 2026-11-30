@@ -30,9 +30,9 @@ with keys history_idx, candidate_idx, click_label, interest_label, group_id.
 group_id is offset past the real train impressions.
 
 Usage:
-  python attack.py --target sports --budget 0.01 --strategy gradient --attacker mf
-  python attack.py --target sports --budget 0.01 --strategy gradient --attacker cnn
-  python attack.py --target sports --budget 0.01 --strategy random
+  python src/attack.py --target sports --budget 0.01 --strategy gradient --attacker mf
+  python src/attack.py --target sports --budget 0.01 --strategy gradient --attacker cnn
+  python src/attack.py --target sports --budget 0.01 --strategy random
 """
 import argparse
 import json
@@ -44,7 +44,7 @@ import torch
 
 from attack_cnn import cnn_target_scores, load_cnn
 from attack_gbdt import GBDTInterestOracle, refine_history
-from models.mf import MFSurrogate
+from profilers.mf import MFSurrogate
 
 NEG_PER_POS = 4
 HIST_LEN = 50

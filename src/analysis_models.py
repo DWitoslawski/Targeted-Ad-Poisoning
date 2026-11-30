@@ -21,8 +21,8 @@ import xgboost as xgb
 
 from eval_transfer import dev_user_rows, gbdt_interest_probs, load_dev, neural_interest_probs
 from features import build_features
-from models.cnn import CNNSurrogate  # noqa: F401  (ensures models package imports)
-from models.mf import MFSurrogate
+from profilers.cnn import CNNSurrogate  # noqa: F401  (ensures models package imports)
+from profilers.mf import MFSurrogate
 
 OUT = "data/processed"
 RES = "results/analysis"
@@ -78,7 +78,7 @@ def neural_click_scores(ckpt, family, rows):
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     a = ck["args"]
     if family == "cnn":
-        from models.cnn import CNNSurrogate as M
+        from profilers.cnn import CNNSurrogate as M
         model = M(emb, C, filters=a["filters"], freeze_embeddings=True)
     else:
         model = MFSurrogate(ck["num_news_rows"], ck["num_categories"], dim=a["dim"])

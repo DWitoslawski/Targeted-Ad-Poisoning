@@ -17,7 +17,7 @@ Output (JSON, one per poison file): fake flag rates and real flag rates, so the
 attack-success vs detection trade-off can be tabulated.
 
 Usage:
-  python detect.py --target sports --poison data/processed/poison/gradient_mf_sports_0.01_p5.npz
+  python src/detect.py --target sports --poison data/processed/poison/gradient_mf_sports_0.01_p5.npz
 """
 import argparse
 import json

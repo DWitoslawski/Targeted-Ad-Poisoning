@@ -24,3 +24,7 @@ docs/presentation.pptx
 claude_session.txt
 PRESENTATION_FEEDBACK*.md
 make_arm_comparison_fig.py
+
+# cluster-specific Slurm scripts and local working files (not in git)
+cluster/
+local/

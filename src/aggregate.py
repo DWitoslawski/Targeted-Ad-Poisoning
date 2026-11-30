@@ -18,7 +18,7 @@ Outputs (results/tables/):
   plots/*.png               effect vs budget, and effect vs detection
 
 Usage:
-  python aggregate.py
+  python src/aggregate.py
 """
 import glob
 import json

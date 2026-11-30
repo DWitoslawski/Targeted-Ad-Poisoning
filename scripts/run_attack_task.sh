@@ -14,7 +14,7 @@
 # Victim configs match the clean victims in sbatch_*.sh, so poisoned and clean runs
 # differ only by the poison rows.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 FAMILY=${FAMILY:?set FAMILY to mf, cnn or gbdt}
 TASK=${TASK:-${SLURM_ARRAY_TASK_ID:?no TASK or SLURM_ARRAY_TASK_ID}}
@@ -100,7 +100,7 @@ else
   if [ ! -f "$POISON" ]; then
     (
       flock 9
-      [ -f "$POISON" ] || run python attack.py --split "$TRAIN_SPLIT" --target "$TARGET" \
+      [ -f "$POISON" ] || run python src/attack.py --split "$TRAIN_SPLIT" --target "$TARGET" \
           --budget "$BUDGET" --strategy "$STRATEGY" --attacker "$FAMILY" --seed "$REP" \
           --stealth_pct "$STEALTH" --out_file "$POISON"
     ) 9>"$POISON.lock"
@@ -112,18 +112,18 @@ fi
 # ---- victim (same config as the clean victims in sbatch_*.sh) ----
 case $FAMILY in
   mf)
-    run python train_mf.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
+    run python src/train_mf.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
         --device "$DEVICE" --dim 128 --seed $((1 + REP)) --lr 5e-4 --epochs "$EPOCHS" --batch_size 1024 \
         ${POISON_ARGS[@]+"${POISON_ARGS[@]}"} --checkpoint "$CKPT/$TAG.pt"
     ;;
   cnn)
-    run python train_cnn.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
+    run python src/train_cnn.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
         --device "$DEVICE" --no-freeze_embeddings --filters 64 --seed $((1 + REP)) --lr 5e-4 \
         --epochs "$EPOCHS" --batch_size 1024 \
         ${POISON_ARGS[@]+"${POISON_ARGS[@]}"} --checkpoint "$CKPT/$TAG.pt"
     ;;
   gbdt)
-    run python train_gbdt.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
+    run python src/train_gbdt.py --out_dir "$DATA" --train_split "$TRAIN_SPLIT" --dev_split "$DEV_SPLIT" \
         --device "$DEVICE" --seed $((1 + REP)) --max_depth 8 --lr 0.03 --rounds "$ROUNDS" \
         ${POISON_ARGS[@]+"${POISON_ARGS[@]}"} --prefix "$CKPT/$TAG"
     ;;
@@ -134,9 +134,9 @@ esac
 for T in $TARGETS; do
   OUT=$RES/${TAG}__${T}.json
   case $FAMILY in
-    gbdt) run python eval_transfer.py --family gbdt --prefix "$CKPT/$TAG" \
+    gbdt) run python src/eval_transfer.py --family gbdt --prefix "$CKPT/$TAG" \
               --out_dir "$DATA" --dev_split "$DEV_SPLIT" --target "$T" --poison_tag "$TAG" --out "$OUT" ;;
-    *)    run python eval_transfer.py --family "$FAMILY" --checkpoint "$CKPT/$TAG.pt" \
+    *)    run python src/eval_transfer.py --family "$FAMILY" --checkpoint "$CKPT/$TAG.pt" \
               --out_dir "$DATA" --dev_split "$DEV_SPLIT" --target "$T" --poison_tag "$TAG" --out "$OUT" ;;
   esac
 done

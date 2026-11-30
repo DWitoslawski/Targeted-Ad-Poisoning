@@ -15,7 +15,7 @@ Setup (sports, 2%, p5; same fakes and stealth profile as the proxy poison):
   - Discretize with argmax per target slot, and write a poison .npz in the usual format.
 
 Usage:
-  python bilevel_cnn.py --steps 30 --K 5 --out data/processed/poison/bilevel_cnn_sports_0.02_p5.npz
+  python src/bilevel_cnn.py --steps 30 --K 5 --out data/processed/poison/bilevel_cnn_sports_0.02_p5.npz
 """
 import argparse
 import json

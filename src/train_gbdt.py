@@ -13,8 +13,8 @@ dev numbers stay an honest evaluation. --rounds is only an upper bound.
 Metrics match train_cnn.py: per-impression AUC for clicks, accuracy for interest.
 
 Attacker / victim pair (gray-box: same family, different config and seed):
-    python train_gbdt.py --seed 0 --max_depth 6 --prefix models/gbdt_attacker
-    python train_gbdt.py --seed 1 --max_depth 8 --lr 0.03 --prefix models/gbdt_victim
+    python src/train_gbdt.py --seed 0 --max_depth 6 --prefix models/gbdt_attacker
+    python src/train_gbdt.py --seed 1 --max_depth 8 --lr 0.03 --prefix models/gbdt_victim
 
 CPU fallback (login node, no GPU):  --device cpu
 """

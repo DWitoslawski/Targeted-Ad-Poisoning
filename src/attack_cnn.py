@@ -21,7 +21,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from models.cnn import CNNSurrogate
+from profilers.cnn import CNNSurrogate
 
 
 def load_cnn(path, emb, num_categories):

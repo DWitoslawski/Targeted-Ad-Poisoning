@@ -17,7 +17,7 @@ Eligibility follows CLAUDE.md: every category except `other` with at least
 --min_dev_users dev users who click it (default 1000).
 
 Usage:
-  python make_grid.py --data_dir data --split MINDsmall_dev \
+  python src/make_grid.py --data_dir data --split MINDsmall_dev \
       --budgets 0.0025 0.005 0.01 0.02 --stealth 5
 """
 import argparse
@@ -101,7 +101,7 @@ def main():
     for fam in args.families:
         n = sum(1 for _ in open(os.path.join(args.grid_dir, f"grid_{fam}.txt")))
         print(f"  sbatch -J attack_{fam} --time={limits[fam]} --array=0-{n - 1}%8 "
-              f"--export=ALL,FAMILY={fam} sbatch_attacks.sh")
+              f"--export=ALL,FAMILY={fam} cluster/sbatch_attacks.sh")
 
 
 if __name__ == "__main__":

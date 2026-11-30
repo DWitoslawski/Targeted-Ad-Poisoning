@@ -1,12 +1,12 @@
 """
-train_cnn.py - trains the CNN surrogate (models/cnn.py) and evaluates click AUC +
+train_cnn.py - trains the CNN surrogate (src/profilers/cnn.py) and evaluates click AUC +
 interest accuracy on the dev split.
 
 Quick sanity check on a login node / CPU (small batch, 1 epoch):
-    python train_cnn.py --out_dir data/processed --epochs 1 --batch_size 512 --device cpu
+    python src/train_cnn.py --out_dir data/processed --epochs 1 --batch_size 512 --device cpu
 
 Real run (via slurm, see sbatch_cnn.sh):
-    python train_cnn.py --out_dir data/processed --epochs 50 --batch_size 1024 --device cuda
+    python src/train_cnn.py --out_dir data/processed --epochs 50 --batch_size 1024 --device cuda
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ import torch
 from torch.utils.data import Dataset, DataLoader
 from sklearn.metrics import roc_auc_score
 
-from models.cnn import CNNSurrogate
+from profilers.cnn import CNNSurrogate
 
 
 SAMPLE_KEYS = ["history_idx", "candidate_idx", "click_label", "interest_label", "group_id"]

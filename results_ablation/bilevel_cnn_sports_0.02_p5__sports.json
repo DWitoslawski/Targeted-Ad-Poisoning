@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/bilevel_cnn_sports_0.02_p5.pt",
+  "poison_tag": "bilevel_cnn_sports_0.02_p5",
+  "target": "sports",
+  "target_idx": 9,
+  "n_dev_users": 73152,
+  "target_rate": 0.14930555555555555,
+  "mean_p_target": 0.12961798906326294,
+  "victim_dev_auc": 0.6255811336041036
+}

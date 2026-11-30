@@ -125,6 +125,9 @@ def main():
                      help="DataLoader worker processes. Default 0: the dataset is already "
                           "in memory, so extra workers add multiprocessing overhead (and can "
                           "hit the cluster's open-file limit) without speeding anything up.")
+    ap.add_argument("--save_last", action="store_true",
+                     help="save the final-epoch model instead of the best-dev-AUC model "
+                          "(fixed-epoch robustness check)")
     ap.add_argument("--patience", type=int, default=5,
                      help="stop early if dev_AUC hasn't improved for this many epochs")
     args = ap.parse_args()
@@ -187,7 +190,10 @@ def main():
                 print(f"No dev_AUC improvement for {args.patience} epochs; "
                       f"stopping early after epoch {epoch}.")
                 break
+        last_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
+    if args.save_last:
+        best_state, best_epoch, best_auc = last_state, epoch, auc
     torch.save({"model_state": best_state, "args": vars(args),
                 "best_epoch": best_epoch, "best_dev_auc": best_auc}, args.checkpoint)
     print(f"Saved BEST checkpoint (epoch {best_epoch}, dev_AUC={best_auc:.4f}) to {args.checkpoint}")

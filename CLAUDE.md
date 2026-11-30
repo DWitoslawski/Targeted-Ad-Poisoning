@@ -384,6 +384,26 @@ single configuration (sports, 2%, p5), not a sweep arm.
   pending the poison-type decision. Recommended: proxy poison, since full MF
   retraining shows no advantage for loss-aligned selection.
 
+## Final results (2026-11-29, five matched seeds; tables in results/analysis/)
+
+Sports, CNN, 2% budget, p5. Effect = poisoned target rate minus the clean victim with the same seed.
+
+| Arm | Mean effect | SD across seeds |
+|---|---|---|
+| Proxy (gradient-guided) | +0.015 | 0.026 |
+| Random filler | +0.014 | 0.023 |
+| Loss-aligned | +0.019 | 0.022 |
+| Bilevel (unrolled) | -0.001 | 0.016 |
+| Controlled dose, 5 positives | +0.015 | 0.025 |
+| Controlled dose, 10 positives | +0.017 | 0.019 |
+| Controlled dose, 20 positives | +0.008 | 0.009 |
+
+- **Dose result revised:** with three seeds the effect appeared to fall with more positives; with five it does not. Target-label volume is not established as the driver.
+- **No method is separable** from the others at this sample size. Bilevel shows no effect.
+- **Clean victims vary by about 1.5 points across seeds**, so the seed noise is as large as the effects. Seed 5 is negative for every arm, which suggests an unusually high seed-5 clean victim.
+- **Fixed-epoch check (10 epochs, final model):** clean rates range from 0.126 to 0.161 across seeds; the proxy effect is +0.013 on average with the same kind of spread. The check cannot settle the early-stopping question.
+- **Weather (2%, p5, seeds 1-3):** loss-aligned +0.004 (SD 0.001), proxy +0.004 (SD 0.0005), random +0.004 (SD 0.001). Consistent but small; the weather base rate is low.
+
 ## Known limitations (to report)
 
 - **Checkpoint selection:** every neural victim, and the attacker, keeps the epoch

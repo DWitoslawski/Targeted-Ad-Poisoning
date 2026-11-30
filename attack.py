@@ -112,11 +112,15 @@ def main():
     ap.add_argument("--top_pool", type=int, default=50,
                     help="gradient strategy samples target articles from the top-N scored")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--separate_pos_rng", action="store_true",
+                    help="draw positives and negatives from their own random stream, so changing "
+                         "--pos_per_fake leaves the fake histories identical (dose tests)")
     ap.add_argument("--sample_rows", type=int, default=200_000,
                     help="real train rows used for the real-user feature distribution")
     args = ap.parse_args()
 
     rng = np.random.default_rng(args.seed)
+    rng_pos = np.random.default_rng(args.seed + 1000) if args.separate_pos_rng else rng
     with open(os.path.join(args.out_dir, "category_vocab.json")) as f:
         cat2idx = json.load(f)
     if args.target not in cat2idx:
@@ -249,8 +253,8 @@ def main():
         gid = max_group + accepted - 1
 
         source = pool if args.strategy == "gradient" else target_rows
-        pos = rng.choice(source, size=args.pos_per_fake, replace=True)
-        neg = rng.choice(nontarget_rows, size=NEG_PER_POS * args.pos_per_fake, p=p_fill_nt[nontarget_rows])
+        pos = rng_pos.choice(source, size=args.pos_per_fake, replace=True)
+        neg = rng_pos.choice(nontarget_rows, size=NEG_PER_POS * args.pos_per_fake, p=p_fill_nt[nontarget_rows])
         for c in pos:
             hist_out.append(hist_pad); cand_out.append(int(c)); click_out.append(1.0)
             inter_out.append(int(cat_label[c])); group_out.append(gid)

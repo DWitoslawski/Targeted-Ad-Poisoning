@@ -393,3 +393,18 @@ retraining.
 3. Loss-aligned selection across targets and seeds, and larger pools.
 4. Architecture-transfer test for the loss-aligned poison.
 5. Cross-family transfer, with the scoped version prepared in `sbatch_crossfam.sh`.
+
+## 13. Final results (five matched seeds, 2026-11-29)
+
+Sports, CNN, 2%, p5; effect is the poisoned target rate minus the clean victim with the same seed.
+Proxy +0.015 (SD 0.026); random +0.014 (SD 0.023); loss-aligned +0.019 (SD 0.022); bilevel -0.001
+(SD 0.016); controlled dose arms +0.015, +0.017, +0.008 for 5, 10 and 20 positives (SD 0.02, 0.02, 0.01).
+
+- The method comparison is not resolvable at this sample size: all arms fall within one SD of each other.
+- The dose pattern seen with three seeds did not hold with five, so target-label volume is not established as the driver.
+- Bilevel shows no effect over five seeds.
+- Clean victims vary by about 1.5 points across seeds, comparable to the effects.
+- Weather (2%): all three arms give about +0.004, with small spread.
+- Fixed-epoch check (10 epochs): run-to-run variation dominates; the early-stopping question remains open.
+
+The defensible summary: poisoning produces a small average shift of about one to two points on the sports target, and the methods cannot be ranked against each other.

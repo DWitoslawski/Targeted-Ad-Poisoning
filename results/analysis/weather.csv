@@ -1,0 +1,4 @@
+arm,n_seeds,mean_effect,sd_effect
+loss-aligned,3,0.0039,0.0012
+proxy,3,0.0041,0.0005
+random,3,0.0035,0.001

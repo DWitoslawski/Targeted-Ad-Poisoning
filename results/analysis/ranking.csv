@@ -1,0 +1,7 @@
+family,variant,mean_percentile_target_candidates,top1_target_rate
+cnn,clean,0.41307,0.31475
+cnn,proxy,0.39594,0.37057
+mf,clean,0.39096,0.66925
+mf,proxy,0.39565,0.70605
+gbdt,clean,0.48769,0.43493
+gbdt,proxy,0.50971,0.40947

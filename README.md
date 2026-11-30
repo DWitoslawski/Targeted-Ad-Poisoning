@@ -6,8 +6,8 @@ and whether targeted poison selection beats random filler.
 
 **Short answer from the study:** poisoning moves real users' predicted interest by
 about one to two points at a 2% budget. Gradient-guided selection does not beat random
-filler, and the guided articles almost never appear in real histories. See
-`PROJECT_SUMMARY.md` for the full write-up.
+filler, and the guided articles almost never appear in real histories. The results and
+decisions are summarised in the figures and tables under `results/`.
 
 ## Threat model
 
@@ -111,8 +111,20 @@ python src/eval_transfer.py --family cnn --checkpoint models/attacks/cnn/gradien
     --target sports --poison_tag gradient_cnn_sports_0.02_p5 --out results/one_run.json
 ```
 
+Stealth detectors run on CPU over every poison file, and the consolidated tables are rebuilt after
+new runs:
+
+```bash
+python src/run_detect_all.py           # results/detect/*.json (raw); then consolidate
+python src/consolidate_results.py      # results/runs.csv and results/detect.csv
+```
+
 The full sweep is driven by `src/make_sweep.py`, which writes `attacks/grid_<family>.txt`
-and prints the Slurm commands. Each grid line is run by `scripts/run_attack_task.sh`.
+and prints the Slurm commands. Each grid line is run by `scripts/run_attack_task.sh`. Useful environment variables:
+`GRID_DIR` (grid location), `DEVICE` (`cuda` or `cpu`), `REP` (repeat index: victim seed 1+REP and
+poison seed REP, written with a `_r<REP>` suffix), and `DRY_RUN=1` (print the commands only).
+The options `--pool_mode loss_aligned` (proof-of-concept pool) and `--separate_pos_rng` (fixed fake
+histories across positive counts, used for the dose test) are available in `src/attack.py`.
 Results land in `results/<family>/`, and the tables and figures come from:
 
 ```bash
@@ -161,6 +173,5 @@ Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 
 ## Documents
 
-- `PROJECT_SUMMARY.md`: full narrative, results, and decisions.
 - `CLAUDE.md`: operational notes for working on the repo.
 - `docs/presentation_outline.md`: presentation outline (source of the deck).

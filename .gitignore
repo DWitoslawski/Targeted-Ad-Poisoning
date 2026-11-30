@@ -33,3 +33,6 @@ local/
 results/*/*.json
 results/detect/*.json
 results_ablation/*.json
+
+# local working notes (not in the remote repo)
+PROJECT_SUMMARY.md

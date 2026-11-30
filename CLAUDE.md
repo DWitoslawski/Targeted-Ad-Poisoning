@@ -2,7 +2,7 @@
 
 Project context for Claude Code sessions working on this repo. For the full
 narrative (why decisions were made, what the literature says, open
-questions), read `PROJECT_SUMMARY.md` first. This file is the terser,
+questions), read the project write-up first (kept locally). This file is the terser,
 operational companion to it.
 
 **Repo layout (current):** pipeline code is in `src/` (profilers in `src/profilers/`),

@@ -35,6 +35,7 @@ src/                 Python pipeline (run as  python src/<script>.py  from the r
   eval_transfer.py   victim evaluation: target rate on real dev users
   detect.py          stealth detectors (Isolation Forest, supervised logistic regression)
   run_detect_all.py  runs detect.py over every poison file
+  run_attack_task.sh one grid line = poison -> victim -> eval (skip-if-done); used by the Slurm array
   make_grid.py       attack grid builder (helper and older generator)
   make_sweep.py      writes the phased sweep grids and prints the Slurm submit commands
   aggregate.py       per-run results -> results/tables/ (main table, budget x stealth, detection)
@@ -46,8 +47,6 @@ experiments/         one-off analysis, diagnostics, and figures (each adds src/ 
   bilevel_cnn.py     unrolled bilevel poisoning (negative result, kept for reference)
   demo_fake_user.py  static demo for one held-out fake user
   make_figures.py, make_feedback_figures.py   figures used in the presentation
-scripts/
-  run_attack_task.sh one grid line = poison -> victim -> eval (skip-if-done); used by the Slurm array
 attacks/             attack grid files (attacks/grid_<family>.txt) and the target list
 docs/                presentation outline (source) and deck builder
 results/             results/runs.csv (every evaluation), results/detect.csv (detectors), tables, figures
@@ -120,7 +119,7 @@ python src/consolidate_results.py      # results/runs.csv and results/detect.csv
 ```
 
 The full sweep is driven by `src/make_sweep.py`, which writes `attacks/grid_<family>.txt`
-and prints the Slurm commands. Each grid line is run by `scripts/run_attack_task.sh`. Useful environment variables:
+and prints the Slurm commands. Each grid line is run by `src/run_attack_task.sh`. Useful environment variables:
 `GRID_DIR` (grid location), `DEVICE` (`cuda` or `cpu`), `REP` (repeat index: victim seed 1+REP and
 poison seed REP, written with a `_r<REP>` suffix), and `DRY_RUN=1` (print the commands only).
 The options `--pool_mode loss_aligned` (proof-of-concept pool) and `--separate_pos_rng` (fixed fake
@@ -173,5 +172,4 @@ Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 
 ## Documents
 
-- `CLAUDE.md`: operational notes for working on the repo.
 - `docs/presentation_outline.md`: presentation outline (source of the deck).

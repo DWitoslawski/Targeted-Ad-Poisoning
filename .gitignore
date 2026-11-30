@@ -36,3 +36,6 @@ results_ablation/*.json
 
 # local working notes (not in the remote repo)
 PROJECT_SUMMARY.md
+
+# local operational notes (not in the remote repo)
+CLAUDE.md

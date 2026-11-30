@@ -106,9 +106,9 @@ def main():
                          "[stealth_pct, 100-stealth_pct] percentile range (5 -> p5-p95)")
     ap.add_argument("--max_tries", type=int, default=200,
                     help="resamples per fake user before it is dropped")
-    ap.add_argument("--pool_mode", choices=["score", "popular_aligned", "loss_aligned"], default="score",
-                    help="score: top-N by guidance score (default). popular_aligned: among target "
-                         "articles at or above the median train click count, top-N by guidance score")
+    ap.add_argument("--pool_mode", choices=["score", "loss_aligned"], default="score",
+                    help="score: top-N by guidance score (default). loss_aligned: proof-of-concept "
+                         "score on the real users' target loss (MF and CNN)")
     ap.add_argument("--top_pool", type=int, default=50,
                     help="gradient strategy samples target articles from the top-N scored")
     ap.add_argument("--seed", type=int, default=0)
@@ -199,11 +199,7 @@ def main():
             oracle = GBDTInterestOracle(model_path, num_categories, emb, cat_label)
             scores = None
         if scores is not None:
-            if args.pool_mode == "popular_aligned":
-                mask = pop[target_rows] >= np.median(pop[target_rows])
-                order = target_rows[mask][np.argsort(-scores[mask])]
-            else:
-                order = target_rows[np.argsort(-scores)]
+            order = target_rows[np.argsort(-scores)]
             pool = order[: args.top_pool]
             print(f"guidance={args.attacker} ({model_path}); top score={scores.max():.4g} "
                   f"median={np.median(scores):.4g}")

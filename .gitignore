@@ -28,3 +28,8 @@ make_arm_comparison_fig.py
 # cluster-specific Slurm scripts and local working files (not in git)
 cluster/
 local/
+
+# raw per-run JSON (consolidated into results/runs.csv and results/detect.csv)
+results/*/*.json
+results/detect/*.json
+results_ablation/*.json

@@ -37,18 +37,21 @@ src/                 Python pipeline (run as  python src/<script>.py  from the r
   run_detect_all.py  runs detect.py over every poison file
   make_grid.py       attack grid builder (helper and older generator)
   make_sweep.py      writes the phased sweep grids and prints the Slurm submit commands
-  aggregate.py       results JSON -> results/tables/ (main table, budget x stealth, detection)
-  analysis_*.py      seed-matched tables, per-arm analysis, and budget/paired statistics
-  make_figures.py, make_feedback_figures.py   figures used in the presentation
+  aggregate.py       per-run results -> results/tables/ (main table, budget x stealth, detection)
+  consolidate_results.py  merges the per-run JSON into results/runs.csv and results/detect.csv
+  prep_news.py, build_samples.py, inspect_mind.py   data preparation (run once per dataset)
+experiments/         one-off analysis, diagnostics, and figures (each adds src/ to its path)
+  analysis_seeds.py, analysis_stats.py, analysis_models.py   tables and statistics
+  diagnose_poison.py, diagnose_heldout.py, diagnose_onestep.py  mechanism checks
   bilevel_cnn.py     unrolled bilevel poisoning (negative result, kept for reference)
   demo_fake_user.py  static demo for one held-out fake user
-  diagnose_*.py      mechanism checks (training signal, held-out fakes, pool overlap)
+  make_figures.py, make_feedback_figures.py   figures used in the presentation
 scripts/
   run_attack_task.sh one grid line = poison -> victim -> eval (skip-if-done); used by the Slurm array
 attacks/             attack grid files (attacks/grid_<family>.txt) and the target list
 docs/                presentation outline (source) and deck builder
-results/             tables, analysis outputs, and per-run results (JSON)
-results_ablation/    ablation and seed-expansion results (kept out of the main tables)
+results/             results/runs.csv (every evaluation), results/detect.csv (detectors), tables, figures
+results_ablation/    ablation and seed-expansion JSON (raw; git-ignored, summarised in results/runs.csv)
 models/              checkpoints (git-ignored; large)
 data/                MIND data and processed arrays (git-ignored; large)
 cluster/             Slurm submission scripts (git-ignored; cluster-specific, see below)
@@ -113,9 +116,10 @@ and prints the Slurm commands. Each grid line is run by `scripts/run_attack_task
 Results land in `results/<family>/`, and the tables and figures come from:
 
 ```bash
-python src/aggregate.py          # results/tables/
-python src/analysis_seeds.py     # results/analysis/seed_effects_sports.csv
-python src/make_feedback_figures.py
+python src/consolidate_results.py  # results/runs.csv and results/detect.csv
+python src/aggregate.py            # results/tables/
+python experiments/analysis_seeds.py   # results/analysis/seed_effects_sports.csv
+python experiments/make_feedback_figures.py
 python docs/build_deck.py        # docs/presentation.pptx (git-ignored)
 ```
 
@@ -141,8 +145,8 @@ Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 
 - **Main sweep:** 14 targets at 1% (`results/<family>/`), and budget and stealth sweeps on the five
   pre-registered targets.
-- **Five-seed comparison:** `results_ablation/` plus `results/cnn/`, summarised by `src/analysis_seeds.py`.
-- **Mechanism checks:** `src/diagnose_heldout.py` and `src/diagnose_poison.py`.
+- **Five-seed comparison:** `results_ablation/` plus `results/cnn/`, summarised by `experiments/analysis_seeds.py`.
+- **Mechanism checks:** `experiments/diagnose_heldout.py` and `experiments/diagnose_poison.py`.
 - Clean victims are the reference for every effect: each effect is the poisoned target rate
   minus the clean victim with the same seed.
 

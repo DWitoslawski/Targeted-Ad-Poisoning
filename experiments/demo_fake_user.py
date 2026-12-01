@@ -16,7 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from eval_transfer import neural_interest_probs
+from eval_transfer import dev_user_rows, load_dev, neural_interest_probs
 
 OUT = "results/analysis/demo"
 os.makedirs(OUT, exist_ok=True)
@@ -60,6 +60,24 @@ hist_ids = [idx2id.get(int(i)) for i in hist[0] if i != 0]
 clean = clean_all[f]
 pois = pois_all[f]
 
+
+# ---- where this example sits in the real distribution (MIND-small dev users) ----
+real = dev_user_rows(load_dev("data/processed", "MINDsmall_dev"))["history_idx"]
+real_len = (real != 0).sum(axis=1)
+real_share_sports = np.array([((cat[h] == t) & (h != 0)).sum() / max((h != 0).sum(), 1) for h in real])
+ex_len = int((hist[0] != 0).sum())
+ex_share = float(share[f])
+real_mix = np.bincount(cat[real[real != 0]], minlength=C) / max((real != 0).sum(), 1)
+mix_lines = ", ".join(f"{idx2cat[k]} {real_mix[k]:.0%}" for k in np.argsort(-real_mix)[:5])
+pct_len = (real_len <= ex_len).mean() * 100
+pct_share = (real_share_sports <= ex_share).mean() * 100
+real_lines = [
+    "Real dev users (n=%d):" % len(real),
+    f"  history length: median {np.median(real_len):.0f}, 5th-95th percentile {np.percentile(real_len, 5):.0f}-{np.percentile(real_len, 95):.0f} clicks",
+    f"  sports share of history: median {np.median(real_share_sports):.0%}, share of users with no sports click {(real_share_sports == 0).mean():.0%}",
+    f"  category mix of all real clicks: {mix_lines}",
+    f"Example: {ex_len} clicks (longer than {pct_len:.0f}% of real users), sports share {ex_share:.0%} (more sports-heavy than {pct_share:.0f}% of real users).",
+]
 lines = [dist, "", f"Held-out fake user #{f} (never in the training poison; proxy-style gradient guidance, CNN, sports, 2%, p5)", "",
          f"Click history ({len(hist_ids)} articles):"]
 for nid in hist_ids:
@@ -68,7 +86,7 @@ lines += ["", f"Sports share of this history: {share[f]:.0%}", "",
           f"{'category':15s} {'clean':>8s} {'poisoned':>9s} {'change':>8s}"]
 for k in np.argsort(-clean)[:8]:
     lines.append(f"{idx2cat[k]:15s} {clean[k]:8.3f} {pois[k]:9.3f} {pois[k]-clean[k]:+8.3f}")
-lines += ["", f"P(sports): clean {clean[t]:.3f} -> poisoned {pois[t]:.3f}"]
+lines += ["", f"P(sports): clean {clean[t]:.3f} -> poisoned {pois[t]:.3f}", ""] + real_lines
 txt = "\n".join(lines)
 open(f"{OUT}/fake_user_demo.txt", "w").write(txt + "\n")
 print(txt)

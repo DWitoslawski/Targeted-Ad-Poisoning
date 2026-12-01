@@ -39,3 +39,9 @@ foodanddrink       0.042     0.000   -0.042
 health             0.041     0.000   -0.041
 
 P(sports): clean 0.292 -> poisoned 1.000
+
+Real dev users (n=73152):
+  history length: median 19, 5th-95th percentile 2-50 clicks
+  sports share of history: median 8%, share of users with no sports click 34%
+  category mix of all real clicks: news 29%, sports 15%, lifestyle 11%, tv 8%, finance 7%
+Example: 22 clicks (longer than 55% of real users), sports share 27% (more sports-heavy than 81% of real users).

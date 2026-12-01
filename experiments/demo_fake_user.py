@@ -37,7 +37,7 @@ title = dict(zip(news.id, news.title))
 cat_of_id = dict(zip(news.id, news.cat))
 
 # all held-out fakes: distribution of P(sports), then a TYPICAL example (median poisoned P among
-# fakes with at least 25% sports articles and a median-length history, 18-30 clicks)
+# sports-light median-length fakes, chosen by clean P(sports) closest to the eligible median)
 P = np.load(f"{DATA}/poison/heldout_cnn_sports_0.02_p5.npz")  # held-out: seed 99, never in training
 groups, first = np.unique(P["group_id"], return_index=True)
 hists_all = P["history_idx"][first]
@@ -50,9 +50,10 @@ dist = (f"Across {len(hists_all)} held-out fakes: mean P(sports) clean {clean_al
         f"(clean: {(clean_all[:, t] > 0.5).mean():.1%})")
 print(dist)
 hlen_all = (hists_all != 0).sum(axis=1)
-eligible = np.flatnonzero((share_all >= 0.25) & (hlen_all >= 18) & (hlen_all <= 30))
-med = np.median(pois_all[eligible, t])
-f = int(eligible[np.argmin(np.abs(pois_all[eligible, t] - med))])
+# sports-light, median-length fakes: sports share 5-15% (the real-user median is 8%), 18-30 clicks
+eligible = np.flatnonzero((share_all >= 0.05) & (share_all <= 0.15) & (hlen_all >= 18) & (hlen_all <= 30))
+med_clean = np.median(clean_all[eligible, t])
+f = int(eligible[np.argmin(np.abs(clean_all[eligible, t] - med_clean))])
 share = share_all
 hist = hists_all[f:f + 1]
 hist_ids = [idx2id.get(int(i)) for i in hist[0] if i != 0]

@@ -1,47 +1,48 @@
 Across 1000 held-out fakes: mean P(sports) clean 0.236, poisoned 0.914; median poisoned 1.000; share with P(sports) > 0.5 under poisoned victim: 92.5% (clean: 9.6%)
 
-Held-out fake user #486 (never in the training poison; proxy-style gradient guidance, CNN, sports, 2%, p5)
+Held-out fake user #251 (never in the training poison; proxy-style gradient guidance, CNN, sports, 2%, p5)
 
-Click history (22 articles):
-  [sports       ] Michigan defensive coordinator fires a warning at Ohio State
-  [lifestyle    ] Jennifer Lopez Debuted the Sleek Seasonal Bob You'll Want to Copy
-  [sports       ] NFL Pro Bowl 2020: Vote for your favorite Ravens!
-  [news         ] Fox legal analyst Napolitano emerges as Trump critic
-  [sports       ] Nets coach calls Suns elite, while Suns coach says his team is a long way from s
-  [lifestyle    ] 77 Fabulous Christmas Presents That Are Less Than $50
-  [finance      ] The 1 reason you shouldn't hesitate to claim Social Security early
-  [finance      ] A Navy weapons station full of WWII-era ammunition bunkers could be transformed 
-  [foodanddrink ] Sky Bars are coming back to stores and classic candy fans are freaking out
-  [sports       ] 5 bold predictions for MLB's offseason
-  [tv           ] Rip Taylor's Cause of Death Revealed, Memorial Service Scheduled for Later This 
-  [news         ] Buffalo Wild Wings reopens after manager is killed in chemical accident
-  [news         ] 51 children injured in chemical attack at China kindergarten
-  [sports       ] Steph Curry seems to have added Michael Jordan to his list of haters
-  [autos        ] Carroll Shelby's Grandson Talks Ford v Ferrari, Cars, and the Family Business
-  [lifestyle    ] Family told to take down Christmas display because it's too soon to decorate
-  [lifestyle    ] Prince Harry and Meghan Markle just shared a never-before-seen photo of baby Arc
-  [news         ] 'No body, no crime,' Patrick Frazee said before fiancée vanished, friend testifi
-  [finance      ] 10 common ways seniors get scammed
+Click history (23 articles):
+  [music        ] John Legend Is PEOPLE's Sexiest Man Alive 2019: 'I'm Excited but a Little Scared
+  [sports       ] Young makes crazy behind-back pass, Hawks blow layup
+  [tv           ] Lisa Vanderpump Reveals Why She Left RHOBH: 'I Don't Have Room in My Life for Na
+  [tv           ] Jordyn Woods debuts shocking new look: Pic
+  [sports       ] New pass interference reviews have led to a lot of confusion
   [news         ] Three school workers charged in death of special needs student
+  [autos        ] Lance Altimeter Is A Delicious Drop-In Truck Camper Debuting At SEMA
+  [tv           ] Marlboro Man Bob Norris dies at 90, having reportedly never been a smoker
   [finance      ] 60+ Restaurants Where Veterans Eat for Free on Veterans Day This Year
-  [sports       ] After stretch of shaky performances, Ravens predict special teams breakthrough
+  [lifestyle    ] Meghan Markle Chose a Black Brocade Dress For the Royal Family's Important Outin
+  [news         ] The last time Kentucky fought over a gubernatorial election, the governor got ki
+  [news         ] The son of a Chinese billionaire has been banned from flying first class, playin
+  [news         ] How Russia Meddles Abroad for Profit: Cash, Trolls and a Cult Leader
+  [news         ] Officials: At least 13 dead in Slovakia bus crash
+  [news         ] The News In Cartoons
+  [tv           ] Rip Taylor's Cause of Death Revealed, Memorial Service Scheduled for Later This 
+  [music        ] Carrie Underwood Praises Miranda Lambert as 'Super Supportive': 'We Lift Each Ot
+  [foodanddrink ] These Two New Oreo Flavors Are Coming in 2020 and We're OBSESSED
+  [sports       ] Matthew Stafford's status vs. Bears uncertain, Sam Martin will play
+  [autos        ] I'd Choose This Rad Ford Edsel Camper Over a Motel Any Day
+  [weather      ] This Arctic blast is in its final day. But the cold isn't over quite yet
+  [lifestyle    ] 18 Quiet Dogs That Don't Bark (Too Much)
+  [lifestyle    ] A master suite with an 'open-concept' bathroom that has no doors   or privacy   
 
-Sports share of this history: 27%
+Sports share of this history: 13%
 
 category           clean  poisoned   change
-sports             0.292     1.000   +0.708
-news               0.192     0.000   -0.192
-finance            0.088     0.000   -0.088
-lifestyle          0.072     0.000   -0.072
-tv                 0.062     0.000   -0.062
+news               0.296     0.000   -0.295
+sports             0.142     0.999   +0.858
+lifestyle          0.097     0.000   -0.097
+finance            0.086     0.000   -0.086
+tv                 0.064     0.000   -0.064
 music              0.061     0.000   -0.061
-foodanddrink       0.042     0.000   -0.042
-health             0.041     0.000   -0.041
+entertainment      0.052     0.000   -0.052
+health             0.045     0.000   -0.045
 
-P(sports): clean 0.292 -> poisoned 1.000
+P(sports): clean 0.142 -> poisoned 0.999
 
 Real dev users (n=73152):
   history length: median 19, 5th-95th percentile 2-50 clicks
   sports share of history: median 8%, share of users with no sports click 34%
   category mix of all real clicks: news 29%, sports 15%, lifestyle 11%, tv 8%, finance 7%
-Example: 22 clicks (longer than 55% of real users), sports share 27% (more sports-heavy than 81% of real users).
+Example: 23 clicks (longer than 57% of real users), sports share 13% (more sports-heavy than 61% of real users).

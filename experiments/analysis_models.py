@@ -1,15 +1,11 @@
 """
-analysis_models.py - analyses 1 and 2 on the clean and poisoned victims (sports, 2%,
+analysis_models.py - category displacement on the clean and poisoned victims (sports, 2%,
 proxy gradient poison), for CNN, MF and GBDT.
 
-  1. Target-article ranking on every MIND-small dev impression (click head):
-     - mean percentile rank of target-category candidates (lower = ranked higher);
-     - top-1 target rate: among impressions that contain a target candidate, the
-       fraction whose top-scored candidate is a target article.
-  2. Category displacement in the interest head (dev users, one row per impression):
-     mean predicted probability per category, clean vs poisoned, and the change.
+Mean predicted probability per category on dev users (one row per impression), clean vs
+poisoned, and the change.
 
-Outputs: results/analysis/ranking.csv and results/analysis/displacement.csv
+Outputs: results/analysis/displacement.csv
 """
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "src"))
@@ -49,85 +45,16 @@ VARIANTS = {
 }
 
 
-def load_train_clicks(poison=None):
-    cand = np.load(f"{OUT}/MINDsmall_train_candidate_idx.npy")
-    click = np.load(f"{OUT}/MINDsmall_train_click_label.npy")
-    if poison:
-        p = np.load(poison)
-        cand = np.concatenate([cand, p["candidate_idx"]])
-        click = np.concatenate([click, p["click_label"]])
-    return cand, click
-
-
-def gbdt_click_scores(prefix, rows, poison):
-    """Click scores for every dev row, with the same popularity the victim was trained on."""
-    cand, click = load_train_clicks(poison)
-    clicks = np.bincount(cand[click == 1], minlength=emb.shape[0])
-    popularity = np.log1p(clicks).astype(np.float32)
-    user_X, cand_X = build_features(rows["history_idx"], rows["candidate_idx"], emb, cat_label,
-                                    C, popularity)
-    X = np.hstack([user_X, cand_X])
-    meta = json.load(open(f"{prefix}_meta.json"))
-    booster = xgb.Booster()
-    booster.load_model(f"{prefix}_click.json")
-    it = meta.get("click_best_iteration", None)
-    rng_it = (0, it + 1) if it is not None else None
-    return booster.predict(xgb.DMatrix(X), iteration_range=rng_it) if rng_it else booster.predict(xgb.DMatrix(X))
-
-
-@torch.no_grad()
-def neural_click_scores(ckpt, family, rows):
-    ck = torch.load(ckpt, map_location="cpu", weights_only=False)
-    a = ck["args"]
-    if family == "cnn":
-        from profilers.cnn import CNNSurrogate as M
-        model = M(emb, C, filters=a["filters"], freeze_embeddings=True)
-    else:
-        model = MFSurrogate(ck["num_news_rows"], ck["num_categories"], dim=a["dim"])
-    model.load_state_dict(ck["model_state"])
-    model.eval()
-    H = torch.from_numpy(rows["history_idx"]).long()
-    Cd = torch.from_numpy(rows["candidate_idx"]).long()
-    out = []
-    for s in range(0, len(H), 65536):
-        logit, _ = model(H[s:s + 65536], Cd[s:s + 65536])
-        out.append(logit.numpy())
-    return np.concatenate(out)
-
-
-def ranking_metrics(scores, rows):
-    df = pd.DataFrame({"g": rows["group_id"], "s": scores,
-                       "is_t": cat_label[rows["candidate_idx"]] == t})
-    df["n"] = df.groupby("g")["s"].transform("size")
-    df["pct"] = df.groupby("g")["s"].rank(ascending=False, method="average") / df["n"]
-    mean_pct = float(df.loc[df.is_t, "pct"].mean())
-    has_t = df.groupby("g")["is_t"].any()
-    top = df.loc[df.groupby("g")["s"].idxmax()].set_index("g")["is_t"]
-    top1 = float(top[has_t[has_t].index].mean())
-    return mean_pct, top1
-
-
 def main():
     dev = load_dev(OUT, "MINDsmall_dev")
     users = dev_user_rows(dev)
-    rank_rows, disp_rows = [], []
+    disp_rows = []
     interest_probs = {}
 
     for fam, paths in VARIANTS.items():
         for variant in ["clean", "proxy"]:
             prefix_or_ck = paths[variant]
             poison = None if variant == "clean" else paths["poison_proxy"]
-            # ---- 1. click ranking on all dev rows ----
-            if fam == "gbdt":
-                s = gbdt_click_scores(prefix_or_ck, dev, poison)
-            else:
-                s = neural_click_scores(prefix_or_ck, fam, dev)
-            mean_pct, top1 = ranking_metrics(s, dev)
-            rank_rows.append({"family": fam, "variant": variant,
-                              "mean_percentile_target_candidates": round(mean_pct, 5),
-                              "top1_target_rate": round(top1, 5)})
-            print(f"[rank] {fam:5s} {variant:5s} mean_pct={mean_pct:.4f} top1={top1:.4f}", flush=True)
-
             # ---- 2. interest distribution on dev users ----
             if fam == "gbdt":
                 probs, _ = gbdt_interest_probs(prefix_or_ck, users, emb, cat_label, C)
@@ -146,11 +73,8 @@ def main():
                               "poisoned_mean_p": round(float(p[k]), 5),
                               "change": round(float(p[k] - c[k]), 5)})
 
-    pd.DataFrame(rank_rows).to_csv(f"{RES}/ranking.csv", index=False)
     disp = pd.DataFrame(disp_rows)
     disp.to_csv(f"{RES}/displacement.csv", index=False)
-    print("\nranking:")
-    print(pd.DataFrame(rank_rows).to_string(index=False))
     print("\ndisplacement (largest change per family):")
     for fam in VARIANTS:
         d = disp[disp.family == fam].sort_values("change")

@@ -1,44 +1,15 @@
+# large data, checkpoints, and raw run output (kept on the shared filesystem, not in git)
 data/
-.ipynb_checkpoints/README-checkpoint.md
-.ipynb_checkpoints/
 logs/
-
-# experiment artifacts (large checkpoints live on the shared filesystem, not in git)
+models/
 __pycache__/
-models/attacks/
-models/archive/
-models/crossfam/
-models/*.pt
-models/*.json
+.ipynb_checkpoints/
 attacks/locks/
-data/processed/
-
-# course documents kept locally, not in the repo
-Resources.xlsx
-CS789Proposal.pptx
-
-# generated slides (rebuild with docs/build_deck.py)
-docs/presentation.pptx
-
-# local working files, not project content
-claude_session.txt
-PRESENTATION_FEEDBACK*.md
-make_arm_comparison_fig.py
-
-# cluster-specific Slurm scripts and local working files (not in git)
-cluster/
-local/
-
-# raw per-run JSON (consolidated into results/runs.csv and results/detect.csv)
 results/*/*.json
 results/detect/*.json
 results_ablation/*.json
 
-# local working notes (not in the remote repo)
-PROJECT_SUMMARY.md
-
-# local operational notes (not in the remote repo)
-CLAUDE.md
-
-# presentation materials (local only, not in the remote repo)
-docs/
+# cluster-specific Slurm scripts and local working files
+cluster/
+local/
+claude_session.txt

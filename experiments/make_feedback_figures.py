@@ -1,9 +1,8 @@
 """
-make_feedback_figures.py - figures requested in PRESENTATION_FEEDBACK.md, built from REAL data.
+make_feedback_figures.py - figures for the report's stealth, seed and collateral results, built from REAL data.
 
   fig_seed_strip.png        per-seed effects for each arm (sports, CNN, 2%, p5), with the
                             clean-victim target-rate SD across seeds as a shaded band
-  fig_clean_noise.png       clean-victim target rates on sports, all logged seeds per family
   fig_target_box.png        effect across all 14 targets (1%, p5, repeat 0), by family and strategy
   fig_collateral.png        collateral AUC change vs effect, one point per sweep run
   fig_stealth_scores.png    real vs fake Isolation Forest scores (CNN proxy poison, sports, 2%, p5)
@@ -36,39 +35,6 @@ def rate(path):
     return rate_of(path)
 
 
-# ---------- clean-victim target rates on sports, all logged seeds ----------
-CLEAN = {
-    "cnn": [rate("results/cnn/clean__sports.json"), rate("results/cnn/clean_r1__sports.json"),
-            rate("results/cnn/clean_r2__sports.json"), rate("results_ablation/clean_vs4__sports.json"),
-            rate("results_ablation/clean_vs5__sports.json")],
-    "gbdt": [rate("results/gbdt/clean__sports.json"), rate("results/gbdt/clean_r1__sports.json"),
-             rate("results/gbdt/clean_r2__sports.json")],
-    "mf": [rate("results/mf/clean__sports.json")],
-}
-CLEAN = {k: [v for v in vals if v is not None] for k, vals in CLEAN.items()}
-
-
-def fig_clean_noise():
-    fig, ax = plt.subplots(figsize=(7, 3.8))
-    for i, fam in enumerate(["cnn", "gbdt", "mf"]):
-        vals = np.array(CLEAN[fam]) * 100
-        ax.scatter(np.full(len(vals), i) + np.linspace(-0.08, 0.08, len(vals)) * (len(vals) > 1),
-                   vals, s=60, color=COL[fam], zorder=3)
-        label = (f"n={len(vals)}, SD {np.std(vals, ddof=1):.1f} pts" if len(vals) > 1
-                 else f"n=1 (no spread estimate)")
-        ax.text(i, vals.max() + 0.6, label, ha="center", fontsize=9)
-    ax.set_xticks(range(3))
-    ax.set_xticklabels([f"{LAB[f]} (clean)" for f in ["cnn", "gbdt", "mf"]])
-    ax.set_ylabel("target rate on sports (%)")
-    ax.set_title("Clean-victim noise floor: the same config, different seeds")
-    ax.set_ylim(min(min(v) for v in CLEAN.values()) * 100 - 2, max(max(v) for v in CLEAN.values()) * 100 + 3)
-    fig.text(0.01, 0.01, "MF has one logged clean seed; GBDT and CNN have 3 and 5 seeds.", fontsize=8, color="grey")
-    fig.tight_layout()
-    fig.savefig(f"{OUT}/fig_clean_noise.png", dpi=160)
-    plt.close(fig)
-
-
-# ---------- per-seed strip for the five-seed comparison ----------
 def fig_seed_strip():
     df = pd.read_csv("results/analysis/seed_effects_sports.csv")
     arms = df["arm"].tolist()
@@ -176,7 +142,6 @@ def fig_stealth_scores():
 
 
 if __name__ == "__main__":
-    fig_clean_noise()
     fig_seed_strip()
     fig_target_box()
     fig_collateral()

@@ -1,11 +1,13 @@
 """
-make_figures.py - figures for the write-up and presentation.
+make_figures.py - figures for the report.
+
+fig5 coverage values are typed in (from the pool-overlap diagnostic); recompute them if the
+target pools change.
 
 Outputs (results/analysis/figures/):
   fig1_budget_curves.png     effect vs budget, gradient vs random, per family (95% CI)
   fig2_paired_targets.png    gradient minus random per target at 1% (paired)
   fig3_displacement.png      change in mean interest probability per category (top changes)
-  fig4_ranking.png           click ranking of target articles, clean vs poisoned
   fig5_pool_overlap.png      share of real dev histories containing a pool article
   fig6_detection.png         effect vs supervised detector flag rate (sweep, all configs)
 """
@@ -94,31 +96,6 @@ def fig3():
     plt.close(fig)
 
 
-def fig4():
-    r = pd.read_csv("results/analysis/ranking.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8))
-    w = 0.35
-    x = np.arange(3)
-    fams = ["cnn", "mf", "gbdt"]
-    for j, variant in enumerate(["clean", "proxy"]):
-        g = r[r.variant == variant].set_index("family").loc[fams]
-        axes[0].bar(x + (j - 0.5) * w, g.mean_percentile_target_candidates, w,
-                    label=variant, color=["#9ecae1", "#3182bd"][j])
-        axes[1].bar(x + (j - 0.5) * w, g.top1_target_rate * 100, w,
-                    label=variant, color=["#9ecae1", "#3182bd"][j])
-    for ax, title, yl in [(axes[0], "Mean percentile rank of target articles", "percentile (lower = higher)"),
-                          (axes[1], "Top-scored article is a target", "% of impressions")]:
-        ax.set_xticks(x)
-        ax.set_xticklabels([LAB[f] for f in fams])
-        ax.set_title(title)
-        ax.set_ylabel(yl)
-    axes[0].legend(frameon=False)
-    fig.suptitle("Click ranking on dev impressions, clean vs poisoned (sports, 2%, proxy)")
-    fig.tight_layout()
-    fig.savefig(f"{OUT}/fig4_ranking.png", dpi=160)
-    plt.close(fig)
-
-
 def fig5():
     labels = ["MF proxy", "MF loss-aligned", "CNN proxy", "CNN loss-aligned"]
     vals = [0.0014, 7.5104, 0.7942, 7.4707]
@@ -180,5 +157,5 @@ def fig_coverage_effect():
 
 
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig_coverage_effect()
+    fig1(); fig2(); fig3(); fig5(); fig6(); fig_coverage_effect()
     print("wrote figures to", OUT, sorted(os.listdir(OUT)))

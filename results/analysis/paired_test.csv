@@ -1,4 +1,0 @@
-family,n_targets,mean_gradient_minus_random,bootstrap_ci_low,bootstrap_ci_high,wilcoxon_p,sign_test_p,gradient_wins,random_wins
-cnn,14,0.00124,-0.00016,0.00303,0.5016,0.7905,6,8
-gbdt,14,0.0006,-0.00376,0.00415,0.3258,0.1796,10,4
-mf,14,-0.00025,-0.00171,0.00139,0.2787,0.2668,4,9

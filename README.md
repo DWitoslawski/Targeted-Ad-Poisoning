@@ -35,10 +35,10 @@ src/                 Python pipeline (run as  python src/<script>.py  from the r
   eval_transfer.py   victim evaluation: target rate on real dev users
   detect.py          stealth detectors (Isolation Forest, supervised logistic regression)
   run_detect_all.py  runs detect.py over every poison file
-  run_attack_task.sh one grid line = poison -> victim -> eval (skip-if-done); used by the Slurm array
+  run_attack_task.sh one grid line = poison -> victim -> eval (skip-if-done)
   make_grid.py       attack grid builder (helper and older generator)
-  make_sweep.py      writes the phased sweep grids and prints the Slurm submit commands
-  aggregate.py       per-run results -> results/tables/ (main table, budget x stealth, detection)
+  make_sweep.py      writes the phased sweep grids
+  aggregate.py       per-run results -> results/tables/all_effects.csv and detection_tradeoff.csv
   consolidate_results.py  merges the per-run JSON into results/runs.csv and results/detect.csv
   prep_news.py, build_samples.py, inspect_mind.py   data preparation (run once per dataset)
 experiments/         one-off analysis, diagnostics, and figures (each adds src/ to its path)
@@ -46,14 +46,12 @@ experiments/         one-off analysis, diagnostics, and figures (each adds src/ 
   diagnose_poison.py, diagnose_heldout.py, diagnose_onestep.py  mechanism checks
   bilevel_cnn.py     unrolled bilevel poisoning (negative result, kept for reference)
   demo_fake_user.py  static demo for one held-out fake user
-  make_figures.py, make_feedback_figures.py   figures used in the presentation
+  make_figures.py, make_feedback_figures.py   figures used in the report
 attacks/             attack grid files (attacks/grid_<family>.txt) and the target list
 results/             results/runs.csv (every evaluation), results/detect.csv (detectors), tables, figures
 results_ablation/    ablation and seed-expansion JSON (raw; git-ignored, summarised in results/runs.csv)
 models/              checkpoints (git-ignored; large)
 data/                MIND data and processed arrays (git-ignored; large)
-cluster/             Slurm submission scripts (git-ignored; cluster-specific, see below)
-local/               local working files (git-ignored)
 ```
 
 ## Setup
@@ -61,8 +59,7 @@ local/               local working files (git-ignored)
 ```bash
 conda create -n poisoning python=3.10
 conda activate poisoning
-pip install -r requirements.txt          # torch, gensim, pandas, numpy, scikit-learn
-pip install xgboost lightgbm matplotlib python-pptx scipy
+pip install -r requirements.txt          # torch, gensim, pandas, numpy, scikit-learn, xgboost, matplotlib, scipy
 ```
 
 The GPU runs assumed CUDA 12.x (`torch==2.6.0+cu124`). CPU runs work for the smoke tests.
@@ -91,7 +88,7 @@ python src/build_samples.py --data_dir data --out_dir data/processed
 pipeline stage. They take `--train_name` and `--dev_name` for other MIND splits.)
 
 ```bash
-# 3. Clean profilers (attacker and victim configurations are in cluster/sbatch_*.sh)
+# 3. Clean attacker profilers
 python src/train_cnn.py --out_dir data/processed --device cuda --no-freeze_embeddings \
     --filters 128 --seed 0 --checkpoint models/cnn_attacker.pt
 python src/train_mf.py  --out_dir data/processed --device cuda --dim 64 --seed 0 \
@@ -118,7 +115,7 @@ python src/consolidate_results.py      # results/runs.csv and results/detect.csv
 ```
 
 The full sweep is driven by `src/make_sweep.py`, which writes `attacks/grid_<family>.txt`
-and prints the Slurm commands. Each grid line is run by `src/run_attack_task.sh`. Useful environment variables:
+Each grid line is run by `src/run_attack_task.sh`. Useful environment variables:
 `GRID_DIR` (grid location), `DEVICE` (`cuda` or `cpu`), `REP` (repeat index: victim seed 1+REP and
 poison seed REP, written with a `_r<REP>` suffix), and `DRY_RUN=1` (print the commands only).
 The options `--pool_mode loss_aligned` (proof-of-concept pool) and `--separate_pos_rng` (fixed fake
@@ -128,27 +125,9 @@ Results land in `results/<family>/`, and the tables and figures come from:
 ```bash
 python src/consolidate_results.py  # results/runs.csv and results/detect.csv
 python src/aggregate.py            # results/tables/
-python experiments/analysis_seeds.py   # results/analysis/seed_effects_sports.csv
+python experiments/analysis_seeds.py   # results/analysis/seed_effects_sports.csv (five-seed table)
 python experiments/make_feedback_figures.py
 ```
-
-## Running on a Slurm cluster
-
-The Slurm scripts live in `cluster/` and are not tracked in git, because they are tied to
-one cluster's partition, nodes and environment. To rebuild them, copy any `cluster/sbatch_*`
-template and adjust:
-
-- the partition name (`gpuq-a40` here) and the node list,
-- the environment activation line,
-- `CUDA_VISIBLE_DEVICES` to an idle GPU.
-
-Submit from the repo root, for example:
-
-```bash
-sbatch cluster/sbatch_attacks.sh     # after: sbatch -J attack_cnn --array=0-N%2 --export=ALL,FAMILY=cnn ...
-```
-
-Check node and GPU availability first (`sinfo -p gpuq-a40 -N -l`, `nvidia-smi`).
 
 ## Reproducing the reported results
 

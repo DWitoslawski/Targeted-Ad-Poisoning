@@ -1,8 +1,7 @@
 """
 make_figures.py - figures for the report.
 
-fig5 coverage values are typed in (from the pool-overlap diagnostic); recompute them if the
-target pools change.
+fig5 coverage is computed from the poison files and the dev histories (see pool_coverage).
 
 Outputs (results/analysis/figures/):
   fig1_budget_curves.png     effect vs budget, gradient vs random, per family (95% CI)
@@ -22,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 OUT = "results/analysis/figures"
+PROC = "data/processed"
 os.makedirs(OUT, exist_ok=True)
 COL = {"cnn": "#1f77b4", "mf": "#ff7f0e", "gbdt": "#2ca02c"}
 LAB = {"cnn": "CNN", "mf": "MF", "gbdt": "GBDT"}
@@ -96,9 +96,40 @@ def fig3():
     plt.close(fig)
 
 
+POOLS = {
+    "MF proxy": "gradient_mf_sports_0.02_p5",
+    "MF loss-aligned": "losspool_mf_sports_0.02_p5",
+    "CNN proxy": "gradient_cnn_sports_0.02_p5",
+    "CNN loss-aligned": "losspool_cnn_sports_0.02_p5",
+}
+
+
+def pool_coverage():
+    """Percent of dev impressions whose history contains at least one pool article.
+
+    The pool is the set of target articles that the poison file uses as positive clicks
+    (sports, 2%, p5). Each impression is counted once, using its first history row.
+    """
+    import json
+    cat2idx = json.load(open(f"{PROC}/category_vocab.json"))
+    t = cat2idx["sports"]
+    hist = np.load(f"{PROC}/MINDsmall_dev_history_idx.npy", mmap_mode="r")
+    group = np.load(f"{PROC}/MINDsmall_dev_group_id.npy")
+    _, first = np.unique(group, return_index=True)
+    dev_hist = np.asarray(hist[first])
+    out = {}
+    for label, name in POOLS.items():
+        p = np.load(f"{PROC}/poison/{name}.npz")
+        pos = (p["click_label"] == 1) & (p["interest_label"] == t)
+        pool = np.unique(p["candidate_idx"][pos])
+        out[label] = 100.0 * np.isin(dev_hist, pool).any(axis=1).mean()
+    return out
+
+
 def fig5():
-    labels = ["MF proxy", "MF loss-aligned", "CNN proxy", "CNN loss-aligned"]
-    vals = [0.0014, 7.5104, 0.7942, 7.4707]
+    cov = pool_coverage()
+    labels = list(cov)
+    vals = [cov[k] for k in labels]
     fig, ax = plt.subplots(figsize=(7, 3.6))
     colors = ["#9ecae1", "#3182bd", "#9ecae1", "#3182bd"]
     ax.bar(labels, vals, color=colors)

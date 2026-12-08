@@ -199,6 +199,10 @@ consolidation from the Pipeline section. `sbatch_seeds.sh` and `sbatch_bilevel.s
 - Clean victims are the reference for every effect: each effect is the poisoned target rate
   minus the clean victim with the same seed.
 
+## License
+
+MIT (see `LICENSE`).
+
 ## Limitations
 
 - MIND-small only; MIND-large was out of scope for the time available.

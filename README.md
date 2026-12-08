@@ -50,6 +50,7 @@ experiments/         one-off analysis, diagnostics, and figures (each adds src/ 
 attacks/             attack grid files (attacks/grid_<family>.txt) and the target list
 results/             results/runs.csv (every evaluation), results/detect.csv (detectors), tables, figures
 results_ablation/    ablation and seed-expansion JSON (raw; git-ignored, summarised in results/runs.csv)
+cluster/             Slurm batch scripts for the GPU runs (see "Running on a Slurm cluster")
 models/              checkpoints (git-ignored; large)
 data/                MIND data and processed arrays (git-ignored; large)
 ```
@@ -106,6 +107,34 @@ python src/eval_transfer.py --family cnn --checkpoint models/attacks/cnn/gradien
     --target sports --poison_tag gradient_cnn_sports_0.02_p5 --out results/one_run.json
 ```
 
+### Poison files used in the five-seed and mechanism checks
+
+The sweep writes its own poison files. The loss-aligned, control, and dose poisons were made by
+hand with the same generator, and the five-seed comparison and mechanism checks need them. Run
+from the repo root:
+
+```bash
+# Loss-aligned pool (proof of concept: CNN sports, CNN weather, MF sports, and CNN pool sizes)
+python src/attack.py --target sports --budget 0.02 --strategy gradient --attacker cnn --stealth_pct 5 \
+    --pool_mode loss_aligned --out_file data/processed/poison/losspool_cnn_sports_0.02_p5.npz
+python src/attack.py --target weather --budget 0.02 --strategy gradient --attacker cnn --stealth_pct 5 \
+    --pool_mode loss_aligned --out_file data/processed/poison/losspool_cnn_weather_0.02_p5.npz
+python src/attack.py --target sports --budget 0.02 --strategy gradient --attacker mf --stealth_pct 5 \
+    --pool_mode loss_aligned --out_file data/processed/poison/losspool_mf_sports_0.02_p5.npz
+for k in 200 500; do
+  python src/attack.py --target sports --budget 0.02 --strategy gradient --attacker cnn --stealth_pct 5 \
+      --pool_mode loss_aligned --top_pool $k --out_file data/processed/poison/losspool_cnn_sports_0.02_p5_pool$k.npz
+done
+
+# Control (same fake histories at each positive count) and dose (positive count changes the histories)
+for k in 5 10 20; do
+  python src/attack.py --target sports --budget 0.02 --strategy gradient --attacker cnn --stealth_pct 5 \
+      --pos_per_fake $k --separate_pos_rng --out_file data/processed/poison/ctrl_cnn_sports_0.02_p5_pos$k.npz
+  python src/attack.py --target sports --budget 0.02 --strategy gradient --attacker cnn --stealth_pct 5 \
+      --pos_per_fake $k --out_file data/processed/poison/dose_cnn_sports_0.02_p5_pos$k.npz
+done
+```
+
 Stealth detectors run on CPU over every poison file, and the consolidated tables are rebuilt after
 new runs:
 
@@ -114,7 +143,7 @@ python src/run_detect_all.py           # results/detect/*.json (raw); then conso
 python src/consolidate_results.py      # results/runs.csv and results/detect.csv
 ```
 
-The full sweep is driven by `src/make_sweep.py`, which writes `attacks/grid_<family>.txt`
+The full sweep is driven by `src/make_sweep.py`, which writes `attacks/grid_<family>.txt`.
 Each grid line is run by `src/run_attack_task.sh`. Useful environment variables:
 `GRID_DIR` (grid location), `DEVICE` (`cuda` or `cpu`), `REP` (repeat index: victim seed 1+REP and
 poison seed REP, written with a `_r<REP>` suffix), and `DRY_RUN=1` (print the commands only).
@@ -129,11 +158,43 @@ python experiments/analysis_seeds.py   # results/analysis/seed_effects_sports.cs
 python experiments/make_feedback_figures.py
 ```
 
+## Running on a Slurm cluster
+
+The `cluster/` folder holds the batch scripts used for the GPU runs. Each one requests one GPU
+(`--gres=gpu:1`), and Slurm sets `CUDA_VISIBLE_DEVICES`, so no GPU index or node is hard-coded.
+Set `#SBATCH --partition` to your GPU partition (the scripts use `gpuq-a40`). Each script activates
+the `poisoning` conda environment, so create it first (see Setup). Before submitting, create `logs/`
+in the repo root, and run `sbatch` from the repo root (scripts `cd` to `$SLURM_SUBMIT_DIR`).
+
+| Script | What it does | Needs first |
+|---|---|---|
+| `cluster/sbatch_cnn.sh` | Clean CNN attacker and victim (`models/cnn_attacker.pt`, `models/cnn_victim.pt`) | Steps 1–2 |
+| `cluster/sbatch_mf.sh` | Clean MF attacker and victim | Steps 1–2 |
+| `cluster/sbatch_gbdt.sh` | Clean GBDT attacker and victim (`models/gbdt_attacker_*`, `models/gbdt_victim_*`) | Steps 1–2 |
+| `cluster/sbatch_attacks.sh` | Sweep array, one family per submission (`FAMILY`); optional `PER_GPU` (default 2) grid lines per GPU | `make_sweep.py` |
+| `cluster/sbatch_bilevel.sh` | Bilevel CNN poison (`experiments/bilevel_cnn.py`), its victim, and its evaluation | Steps 1–2 |
+| `cluster/sbatch_seeds.sh` | Five-seed CNN comparison, 19 array tasks (`--array=0-18%8`) | Poison files from the section above and `sbatch_bilevel.sh` |
+
+Run the clean-pair scripts first, then the sweep:
+
+```bash
+python src/make_sweep.py          # writes attacks/grid_{mf,cnn,gbdt}.txt and prints the sbatch commands
+sbatch cluster/sbatch_cnn.sh      # likewise sbatch_mf.sh, sbatch_gbdt.sh
+# then run the three commands make_sweep.py printed, for example:
+sbatch -J attack_cnn --time=01:00:00 --array=0-N%2 --export=ALL,FAMILY=cnn cluster/sbatch_attacks.sh
+```
+
+`sbatch_attacks.sh` skips grid lines whose results already exist, so rerunning the same command after a
+cancelled or failed job continues where it stopped. Once the sweep finishes, run the detectors and
+consolidation from the Pipeline section. `sbatch_seeds.sh` and `sbatch_bilevel.sh` write to
+`results_ablation/`, which `experiments/analysis_seeds.py` reads.
+
 ## Reproducing the reported results
 
 - **Main sweep:** 14 targets at 1% (`results/<family>/`), and budget and stealth sweeps on the five
   pre-registered targets.
-- **Five-seed comparison:** `results_ablation/` plus `results/cnn/`, summarised by `experiments/analysis_seeds.py`.
+- **Five-seed comparison:** `results_ablation/` plus `results/cnn/` (raw JSON, tracked), summarised by
+  `experiments/analysis_seeds.py`. The poison files it reads are listed above.
 - **Mechanism checks:** `experiments/diagnose_heldout.py` and `experiments/diagnose_poison.py`.
 - Clean victims are the reference for every effect: each effect is the poisoned target rate
   minus the clean victim with the same seed.

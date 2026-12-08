@@ -32,7 +32,7 @@ from make_grid import eligible_categories
 PREREG_TARGETS = ["sports", "foodanddrink", "finance", "travel", "weather"]
 HOURS = {"mf": 1.8, "cnn": 0.25, "gbdt": 0.05}
 TIME_LIMIT = {"mf": "03:00:00", "cnn": "01:00:00", "gbdt": "01:00:00"}
-MAX_CONCURRENT = {"mf": 5, "cnn": 2, "gbdt": 1}     # 5 + 2 + 1 = the 8 GPUs on gpu004
+MAX_CONCURRENT = {"mf": 5, "cnn": 2, "gbdt": 1}     # per family: 5 mf + 2 cnn + 1 gbdt = 8 concurrent GPU tasks in our setup
 
 
 def main():

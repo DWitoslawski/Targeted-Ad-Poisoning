@@ -1,5 +1,5 @@
 """
-make_grid.py - builds the attack grid for the overnight Slurm array and prints
+make_grid.py - builds the attack grid for the sweep (imported by make_sweep.py) and prints
 the job count and estimated GPU time before anything is submitted.
 
 One grid file per family: attacks/grid_<family>.txt, one task per line:

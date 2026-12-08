@@ -1,5 +1,5 @@
 """
-demo_fake_user.py - static demo for the presentation: one fake user's click history and the
+demo_fake_user.py - static demo for the report: one fake user's click history and the
 clean vs poisoned CNN victim's predicted interest distribution for that user.
 
 Uses the seed-1 clean and poisoned CNN victims (sports, 2%, proxy gradient poison).

@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/random_foodanddrink_0.02_p1_r1.pt",
+  "poison_tag": "random_foodanddrink_0.02_p1_r1",
+  "target": "foodanddrink",
+  "target_idx": 3,
+  "n_dev_users": 73152,
+  "target_rate": 0.023499015748031496,
+  "mean_p_target": 0.04176138713955879,
+  "victim_dev_auc": 0.6246072614523344
+}

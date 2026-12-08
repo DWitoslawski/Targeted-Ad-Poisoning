@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_music_0.01_p5.pt",
+  "poison_tag": "gradient_mf_music_0.01_p5",
+  "target": "music",
+  "target_idx": 7,
+  "n_dev_users": 73152,
+  "target_rate": 0.04552165354330709,
+  "mean_p_target": 0.07458178699016571,
+  "victim_dev_auc": 0.5688738460689257
+}

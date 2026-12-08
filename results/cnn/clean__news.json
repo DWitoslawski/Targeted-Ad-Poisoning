@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/clean.pt",
+  "poison_tag": "clean",
+  "target": "news",
+  "target_idx": 8,
+  "n_dev_users": 73152,
+  "target_rate": 0.7084700349956256,
+  "mean_p_target": 0.29147687554359436,
+  "victim_dev_auc": 0.6242905284753393
+}

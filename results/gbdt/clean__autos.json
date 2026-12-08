@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/clean",
+  "poison_tag": "clean",
+  "target": "autos",
+  "target_idx": 0,
+  "n_dev_users": 73152,
+  "target_rate": 0.01592574365704287,
+  "mean_p_target": 0.03162258490920067,
+  "victim_dev_auc": 0.5900347302591135
+}

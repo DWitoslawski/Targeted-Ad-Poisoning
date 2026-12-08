@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/random_travel_0.0025_p1.pt",
+  "poison_tag": "random_travel_0.0025_p1",
+  "target": "travel",
+  "target_idx": 10,
+  "n_dev_users": 73152,
+  "target_rate": 0.0015720691163604548,
+  "mean_p_target": 0.03944631293416023,
+  "victim_dev_auc": 0.6223561488270483
+}

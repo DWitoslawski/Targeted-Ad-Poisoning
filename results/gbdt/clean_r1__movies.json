@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/clean_r1",
+  "poison_tag": "clean_r1",
+  "target": "movies",
+  "target_idx": 6,
+  "n_dev_users": 73152,
+  "target_rate": 4.101049868766404e-05,
+  "mean_p_target": 0.017802882939577103,
+  "victim_dev_auc": 0.591052821138081
+}

@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/random_sports_0.02_p1_r1",
+  "poison_tag": "random_sports_0.02_p1_r1",
+  "target": "sports",
+  "target_idx": 9,
+  "n_dev_users": 73152,
+  "target_rate": 0.1750054680664917,
+  "mean_p_target": 0.14259351789951324,
+  "victim_dev_auc": 0.5919913997490243
+}

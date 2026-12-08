@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_finance_0.02_p5.pt",
+  "poison_tag": "gradient_mf_finance_0.02_p5",
+  "target": "finance",
+  "target_idx": 2,
+  "n_dev_users": 73152,
+  "target_rate": 0.06839184164479441,
+  "mean_p_target": 0.09578227251768112,
+  "victim_dev_auc": 0.5693502574472378
+}

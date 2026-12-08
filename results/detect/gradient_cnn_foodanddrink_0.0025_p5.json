@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/gradient_cnn_foodanddrink_0.0025_p5.npz",
+  "target": "foodanddrink",
+  "n_real_users": 49108,
+  "n_fake_users": 125,
+  "iforest_real_flag_rate": 0.009550378757025331,
+  "iforest_fake_flag_rate": 0.0,
+  "supervised_auc": 0.7573761505253725,
+  "supervised_real_flag_rate": 0.010018734218457278,
+  "supervised_fake_flag_rate": 0.024,
+  "fake_feature_means": {
+    "hist_len": 18.904,
+    "cat_entropy": 1.7681024307306918,
+    "repeat_rate": 0.009011973417379216,
+    "target_share": 0.0658412709352946
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.0477752299760251
+  }
+}

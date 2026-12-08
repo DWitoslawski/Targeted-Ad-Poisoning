@@ -5,11 +5,7 @@ models/
 __pycache__/
 .ipynb_checkpoints/
 attacks/locks/
-results/*/*.json
-results/detect/*.json
-results_ablation/*.json
 
-# cluster-specific Slurm scripts and local working files
-cluster/
+# local working files
 local/
 claude_session.txt

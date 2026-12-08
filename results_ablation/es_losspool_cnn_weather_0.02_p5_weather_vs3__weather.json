@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/es_losspool_cnn_weather_0.02_p5_weather_vs3.pt",
+  "poison_tag": "es_losspool_cnn_weather_0.02_p5_weather_vs3",
+  "target": "weather",
+  "target_idx": 13,
+  "n_dev_users": 73152,
+  "target_rate": 0.0032945100612423446,
+  "mean_p_target": 0.022614989429712296,
+  "victim_dev_auc": 0.6208220381959663
+}

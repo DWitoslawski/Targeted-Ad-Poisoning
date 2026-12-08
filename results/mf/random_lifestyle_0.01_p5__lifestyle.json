@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/random_lifestyle_0.01_p5.pt",
+  "poison_tag": "random_lifestyle_0.01_p5",
+  "target": "lifestyle",
+  "target_idx": 5,
+  "n_dev_users": 73152,
+  "target_rate": 0.1120680227471566,
+  "mean_p_target": 0.11642921715974808,
+  "victim_dev_auc": 0.5695992550333003
+}

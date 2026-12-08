@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/gradient_cnn_finance_0.02_p5_r2.pt",
+  "poison_tag": "gradient_cnn_finance_0.02_p5_r2",
+  "target": "finance",
+  "target_idx": 2,
+  "n_dev_users": 73152,
+  "target_rate": 0.025850284339457567,
+  "mean_p_target": 0.08610282838344574,
+  "victim_dev_auc": 0.6223233698009162
+}

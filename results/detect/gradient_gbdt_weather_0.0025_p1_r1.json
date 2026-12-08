@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/gradient_gbdt_weather_0.0025_p1_r1.npz",
+  "target": "weather",
+  "n_real_users": 49108,
+  "n_fake_users": 125,
+  "iforest_real_flag_rate": 0.009448562352366213,
+  "iforest_fake_flag_rate": 0.336,
+  "supervised_auc": 0.8951401808259347,
+  "supervised_real_flag_rate": 0.009937281094729983,
+  "supervised_fake_flag_rate": 0.0,
+  "fake_feature_means": {
+    "hist_len": 27.416,
+    "cat_entropy": 1.7463386345712657,
+    "repeat_rate": 0.04535271716398519,
+    "target_share": 0.13124040007285828
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.01337648047455105
+  }
+}

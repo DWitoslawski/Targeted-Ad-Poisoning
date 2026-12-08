@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/random_finance_0.02_p5.pt",
+  "poison_tag": "random_finance_0.02_p5",
+  "target": "finance",
+  "target_idx": 2,
+  "n_dev_users": 73152,
+  "target_rate": 0.062035214348206476,
+  "mean_p_target": 0.09064500033855438,
+  "victim_dev_auc": 0.5692877825192981
+}

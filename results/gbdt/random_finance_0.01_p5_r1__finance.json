@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/random_finance_0.01_p5_r1",
+  "poison_tag": "random_finance_0.01_p5_r1",
+  "target": "finance",
+  "target_idx": 2,
+  "n_dev_users": 73152,
+  "target_rate": 0.017511482939632547,
+  "mean_p_target": 0.09387018531560898,
+  "victim_dev_auc": 0.5893454927373231
+}

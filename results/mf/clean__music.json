@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/clean.pt",
+  "poison_tag": "clean",
+  "target": "music",
+  "target_idx": 7,
+  "n_dev_users": 73152,
+  "target_rate": 0.03915135608048994,
+  "mean_p_target": 0.0707116350531578,
+  "victim_dev_auc": 0.5705616115979474
+}

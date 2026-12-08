@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/gradient_cnn_weather_0.02_p1.pt",
+  "poison_tag": "gradient_cnn_weather_0.02_p1",
+  "target": "weather",
+  "target_idx": 13,
+  "n_dev_users": 73152,
+  "target_rate": 0.002952755905511811,
+  "mean_p_target": 0.022985856980085373,
+  "victim_dev_auc": 0.6303578530265395
+}

@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/clean.pt",
+  "poison_tag": "clean",
+  "target": "foodanddrink",
+  "target_idx": 3,
+  "n_dev_users": 73152,
+  "target_rate": 0.034845253718285216,
+  "mean_p_target": 0.045644473284482956,
+  "victim_dev_auc": 0.5705616115979474
+}

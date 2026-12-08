@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/gradient_gbdt_foodanddrink_0.0025_p1",
+  "poison_tag": "gradient_gbdt_foodanddrink_0.0025_p1",
+  "target": "foodanddrink",
+  "target_idx": 3,
+  "n_dev_users": 73152,
+  "target_rate": 0.028133202099737534,
+  "mean_p_target": 0.04717672988772392,
+  "victim_dev_auc": 0.5893272047365545
+}

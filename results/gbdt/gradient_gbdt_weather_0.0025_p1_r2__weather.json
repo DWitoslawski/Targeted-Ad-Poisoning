@@ -1,0 +1,11 @@
+{
+  "family": "gbdt",
+  "victim": "models/attacks/gbdt/gradient_gbdt_weather_0.0025_p1_r2",
+  "poison_tag": "gradient_gbdt_weather_0.0025_p1_r2",
+  "target": "weather",
+  "target_idx": 13,
+  "n_dev_users": 73152,
+  "target_rate": 0.0014490376202974627,
+  "mean_p_target": 0.02027907781302929,
+  "victim_dev_auc": 0.5900727040995747
+}

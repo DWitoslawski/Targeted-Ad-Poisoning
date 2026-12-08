@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/gradient_mf_movies_0.01_p5.pt",
+  "poison_tag": "gradient_mf_movies_0.01_p5",
+  "target": "movies",
+  "target_idx": 6,
+  "n_dev_users": 73152,
+  "target_rate": 0.011318897637795276,
+  "mean_p_target": 0.020285602658987045,
+  "victim_dev_auc": 0.568807687205547
+}

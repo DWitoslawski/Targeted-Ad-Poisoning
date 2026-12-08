@@ -1,0 +1,23 @@
+{
+  "poison": "data/processed/poison/random_finance_0.01_p1.npz",
+  "target": "finance",
+  "n_real_users": 49108,
+  "n_fake_users": 500,
+  "iforest_real_flag_rate": 0.010018734218457278,
+  "iforest_fake_flag_rate": 0.002,
+  "supervised_auc": 0.7800308503706117,
+  "supervised_real_flag_rate": 0.010018734218457278,
+  "supervised_fake_flag_rate": 0.094,
+  "fake_feature_means": {
+    "hist_len": 26.932,
+    "cat_entropy": 1.8081326689786388,
+    "repeat_rate": 0.028616525926493025,
+    "target_share": 0.09601370794603148
+  },
+  "real_feature_means": {
+    "hist_len": 16.350411338274824,
+    "cat_entropy": 1.3855068025309762,
+    "repeat_rate": 0.008365409889821145,
+    "target_share": 0.07111045189852072
+  }
+}

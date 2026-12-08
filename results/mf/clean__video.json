@@ -1,0 +1,11 @@
+{
+  "family": "mf",
+  "victim": "models/attacks/mf/clean.pt",
+  "poison_tag": "clean",
+  "target": "video",
+  "target_idx": 12,
+  "n_dev_users": 73152,
+  "target_rate": 0.0083251312335958,
+  "mean_p_target": 0.01639229618012905,
+  "victim_dev_auc": 0.5705616115979474
+}

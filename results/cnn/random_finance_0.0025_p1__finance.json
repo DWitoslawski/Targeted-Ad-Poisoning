@@ -1,0 +1,11 @@
+{
+  "family": "cnn",
+  "victim": "models/attacks/cnn/random_finance_0.0025_p1.pt",
+  "poison_tag": "random_finance_0.0025_p1",
+  "target": "finance",
+  "target_idx": 2,
+  "n_dev_users": 73152,
+  "target_rate": 0.013314741907261592,
+  "mean_p_target": 0.08928433060646057,
+  "victim_dev_auc": 0.6202705624875925
+}

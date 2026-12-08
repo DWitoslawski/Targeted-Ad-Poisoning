@@ -22,6 +22,7 @@ decisions are summarised in the figures and tables under `results/`.
 ## Repository layout
 
 ```
+CS789_Final_Report.pdf   the written report (ICML format)
 src/                 Python pipeline (run as  python src/<script>.py  from the repo root)
   profilers/         CNN and MF profiler models (cnn.py, mf.py)
   train_cnn.py       train the CNN profiler (click + interest heads); --poison appends poison rows

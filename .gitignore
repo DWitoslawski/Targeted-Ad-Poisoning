@@ -5,7 +5,3 @@ models/
 __pycache__/
 .ipynb_checkpoints/
 attacks/locks/
-
-# local working files
-local/
-claude_session.txt
